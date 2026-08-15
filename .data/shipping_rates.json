@@ -1,0 +1,190 @@
+[
+  {
+    "id": "usa",
+    "country_name": "USA",
+    "price_per_kg": 19000,
+    "currency": "NGN",
+    "flag_emoji": "🇺🇸",
+    "region": "North America",
+    "delivery_time_days": "3-5 Business Days",
+    "is_active": true,
+    "updated_at": "2026-08-15T21:06:13.926Z"
+  },
+  {
+    "id": "canada",
+    "country_name": "Canada",
+    "price_per_kg": 19000,
+    "currency": "NGN",
+    "flag_emoji": "🇨🇦",
+    "region": "North America",
+    "delivery_time_days": "3-5 Business Days",
+    "is_active": true,
+    "updated_at": "2026-08-15T21:06:13.926Z"
+  },
+  {
+    "id": "holland",
+    "country_name": "Holland",
+    "price_per_kg": 20000,
+    "currency": "NGN",
+    "flag_emoji": "🇳🇱",
+    "region": "Western Europe",
+    "delivery_time_days": "3-5 Business Days",
+    "is_active": true,
+    "updated_at": "2026-08-15T21:06:13.926Z"
+  },
+  {
+    "id": "uk",
+    "country_name": "UK",
+    "price_per_kg": 10000,
+    "currency": "NGN",
+    "flag_emoji": "🇬🇧",
+    "region": "United Kingdom",
+    "delivery_time_days": "2-4 Business Days",
+    "is_active": true,
+    "updated_at": "2026-08-15T21:06:13.926Z"
+  },
+  {
+    "id": "germany",
+    "country_name": "Germany",
+    "price_per_kg": 14000,
+    "currency": "NGN",
+    "flag_emoji": "🇩🇪",
+    "region": "Central Europe",
+    "delivery_time_days": "3-5 Business Days",
+    "is_active": true,
+    "updated_at": "2026-08-15T21:06:13.926Z"
+  },
+  {
+    "id": "italy",
+    "country_name": "Italy",
+    "price_per_kg": 14000,
+    "currency": "NGN",
+    "flag_emoji": "🇮🇹",
+    "region": "Southern Europe",
+    "delivery_time_days": "3-5 Business Days",
+    "is_active": true,
+    "updated_at": "2026-08-15T21:06:13.926Z"
+  },
+  {
+    "id": "belgium",
+    "country_name": "Belgium",
+    "price_per_kg": 14000,
+    "currency": "NGN",
+    "flag_emoji": "🇧🇪",
+    "region": "Western Europe",
+    "delivery_time_days": "3-5 Business Days",
+    "is_active": true,
+    "updated_at": "2026-08-15T21:06:13.926Z"
+  },
+  {
+    "id": "netherland",
+    "country_name": "Netherland",
+    "price_per_kg": 16000,
+    "currency": "NGN",
+    "flag_emoji": "🇳🇱",
+    "region": "Western Europe",
+    "delivery_time_days": "3-5 Business Days",
+    "is_active": true,
+    "updated_at": "2026-08-15T21:06:13.926Z"
+  },
+  {
+    "id": "france",
+    "country_name": "France",
+    "price_per_kg": 15000,
+    "currency": "NGN",
+    "flag_emoji": "🇫🇷",
+    "region": "Western Europe",
+    "delivery_time_days": "3-5 Business Days",
+    "is_active": true,
+    "updated_at": "2026-08-15T21:06:13.926Z"
+  },
+  {
+    "id": "ireland",
+    "country_name": "Ireland (Dublin)",
+    "price_per_kg": 16700,
+    "currency": "NGN",
+    "flag_emoji": "🇮🇪",
+    "region": "Western Europe",
+    "delivery_time_days": "3-5 Business Days",
+    "is_active": true,
+    "updated_at": "2026-08-15T21:06:13.926Z"
+  },
+  {
+    "id": "czech",
+    "country_name": "Czech Rep",
+    "price_per_kg": 16500,
+    "currency": "NGN",
+    "flag_emoji": "🇨🇿",
+    "region": "Central Europe",
+    "delivery_time_days": "4-6 Business Days",
+    "is_active": true,
+    "updated_at": "2026-08-15T21:06:13.926Z"
+  },
+  {
+    "id": "denmark",
+    "country_name": "Denmark",
+    "price_per_kg": 17000,
+    "currency": "NGN",
+    "flag_emoji": "🇩🇰",
+    "region": "Northern Europe",
+    "delivery_time_days": "3-5 Business Days",
+    "is_active": true,
+    "updated_at": "2026-08-15T21:06:13.926Z"
+  },
+  {
+    "id": "austria",
+    "country_name": "Austria",
+    "price_per_kg": 17000,
+    "currency": "NGN",
+    "flag_emoji": "🇦🇹",
+    "region": "Central Europe",
+    "delivery_time_days": "3-5 Business Days",
+    "is_active": true,
+    "updated_at": "2026-08-15T21:06:13.926Z"
+  },
+  {
+    "id": "hungary",
+    "country_name": "Hungary",
+    "price_per_kg": 17000,
+    "currency": "NGN",
+    "flag_emoji": "🇭🇺",
+    "region": "Central Europe",
+    "delivery_time_days": "4-6 Business Days",
+    "is_active": true,
+    "updated_at": "2026-08-15T21:06:13.926Z"
+  },
+  {
+    "id": "poland",
+    "country_name": "Poland",
+    "price_per_kg": 17000,
+    "currency": "NGN",
+    "flag_emoji": "🇵🇱",
+    "region": "Central Europe",
+    "delivery_time_days": "3-5 Business Days",
+    "is_active": true,
+    "updated_at": "2026-08-15T21:06:13.926Z"
+  },
+  {
+    "id": "sweden",
+    "country_name": "Sweden",
+    "price_per_kg": 17000,
+    "currency": "NGN",
+    "flag_emoji": "🇸🇪",
+    "region": "Northern Europe",
+    "delivery_time_days": "3-5 Business Days",
+    "is_active": true,
+    "updated_at": "2026-08-15T21:06:13.926Z"
+  },
+  {
+    "id": "england",
+    "country_name": "England",
+    "price_per_kg": 40000,
+    "currency": "NGN",
+    "flag_emoji": "En",
+    "delivery_time_days": "3-5 Business Days",
+    "region": "Western Europe",
+    "is_active": true,
+    "created_at": "2026-08-15T21:07:59.801Z",
+    "updated_at": "2026-08-15T21:07:59.801Z"
+  }
+]

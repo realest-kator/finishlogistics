@@ -1,0 +1,6 @@
+{
+  "name": "Finish Logistics",
+  "description": "Global Goods Shipping and Logistics Tracking - Fast, reliable worldwide freight and express delivery tracking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,65 @@
+import { NextRequest, NextResponse } from 'next/server'
+import { sendShipmentNotification } from '@/lib/mail'
+
+export const dynamic = 'force-dynamic'
+
+export async function POST(req: NextRequest) {
+  try {
+    const body = await req.json()
+    const {
+      type,
+      recipientEmail,
+      recipientName,
+      trackingNumber,
+      origin,
+      destination,
+      declaredWeight,
+      verifiedWeight,
+      estimatedPrice,
+      finalPrice,
+      balanceDue,
+      subject,
+      customMessage,
+    } = body
+
+    if (!recipientEmail || !trackingNumber) {
+      return NextResponse.json(
+        { success: false, error: 'recipientEmail and trackingNumber are required' },
+        { status: 400 }
+      )
+    }
+
+    const result = await sendShipmentNotification({
+      type,
+      recipientEmail,
+      recipientName: recipientName || 'Valued Customer',
+      trackingNumber,
+      origin,
+      destination,
+      declaredWeight,
+      verifiedWeight,
+      estimatedPrice,
+      finalPrice,
+      balanceDue,
+      subject,
+      customMessage,
+    })
+
+    if (!result.success) {
+      return NextResponse.json(
+        { success: false, error: result.error || 'Failed to dispatch email' },
+        { status: 500 }
+      )
+    }
+
+    return NextResponse.json({
+      success: true,
+      message: `Notification email dispatched successfully to ${recipientEmail}`,
+    })
+  } catch (error: any) {
+    return NextResponse.json(
+      { success: false, error: error?.message || 'Internal server error' },
+      { status: 500 }
+    )
+  }
+}
