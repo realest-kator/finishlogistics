@@ -7,11 +7,8 @@ export const dynamic = 'force-dynamic'
 export async function POST(req: NextRequest) {
   try {
     const internalToken = process.env.INTERNAL_NOTIFY_TOKEN
-    if (internalToken) {
-      const provided = req.headers.get('x-internal-token')
-      if (provided !== internalToken) {
-        return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-      }
+    if (!internalToken || req.headers.get('x-internal-token') !== internalToken) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
     const ip = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || '127.0.0.1'

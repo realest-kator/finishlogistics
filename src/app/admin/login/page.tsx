@@ -1,6 +1,6 @@
-import { redirect } from 'next/navigation'
+import { notFound } from 'next/navigation'
 
-// Admin login is now served at /access — redirect any direct hits
+// /admin/login is a trap page — it returns 404 to conceal the real admin URL (/access).
 export default function AdminLoginPage() {
-  redirect('/access')
+  notFound()
 }

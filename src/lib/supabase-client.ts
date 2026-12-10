@@ -1,4 +1,4 @@
-import { createClient } from '@supabase/supabase-js'
+import { createClient, SupabaseClient } from '@supabase/supabase-js'
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://placeholder-project-id.supabase.co'
 const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || 'placeholder-anon-key-string'
@@ -16,38 +16,46 @@ export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
   },
 })
 
-// Admin/Server client — requires service role key.
-// The check is deferred to request time so the build succeeds without env vars.
-function getAdminKey(): string {
+// Admin/Server client — lazy factory so the throw happens at request time, not module load.
+// This ensures builds succeed without env vars while failing hard in production at runtime.
+let _adminClient: SupabaseClient | null = null
+
+export function getSupabaseAdmin(): SupabaseClient {
+  if (_adminClient) return _adminClient
+
   const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY
 
   if (!serviceKey) {
     if (process.env.NODE_ENV === 'production') {
-      // Log prominently but don't throw at module load time (would break build).
-      // The admin client will fall back to the anon key and RLS will apply.
-      console.error(
-        '[SUPABASE] CRITICAL: SUPABASE_SERVICE_ROLE_KEY is not set in production. ' +
-          'Admin operations will use the anon key — RLS will NOT be bypassed.'
+      throw new Error(
+        '[SUPABASE] SUPABASE_SERVICE_ROLE_KEY is not set in production. ' +
+          'Admin operations cannot proceed without the service role key.'
       )
-    } else {
-      console.warn('[SUPABASE] SUPABASE_SERVICE_ROLE_KEY not set — falling back to anon key in dev.')
     }
-    return supabaseAnonKey
+    console.warn('[SUPABASE] SUPABASE_SERVICE_ROLE_KEY not set — falling back to anon key in dev.')
   }
 
-  return serviceKey
+  _adminClient = createClient(
+    supabaseUrl,
+    serviceKey || supabaseAnonKey,
+    {
+      auth: {
+        persistSession: false,
+        autoRefreshToken: false,
+      },
+      global: {
+        fetch: (url, options) => fetch(url, { ...options, cache: 'no-store' }),
+      },
+    }
+  )
+
+  return _adminClient
 }
 
-export const supabaseAdmin = createClient(
-  supabaseUrl,
-  getAdminKey(),
-  {
-    auth: {
-      persistSession: false,
-      autoRefreshToken: false,
-    },
-    global: {
-      fetch: (url, options) => fetch(url, { ...options, cache: 'no-store' }),
-    },
-  }
-)
+// Backwards-compatible export — routes that import supabaseAdmin directly still work,
+// but each access now goes through the lazy factory.
+export const supabaseAdmin = new Proxy({} as SupabaseClient, {
+  get(_target, prop) {
+    return (getSupabaseAdmin() as any)[prop]
+  },
+})
