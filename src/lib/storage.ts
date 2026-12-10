@@ -40,6 +40,10 @@ export const ALLOWED_IMAGE_MIME_TYPES = [
   'image/webp',
   'image/gif',
   'application/pdf',
+  'video/mp4',
+  'video/webm',
+  'video/quicktime',
+  'video/x-msvideo',
 ]
 
 // ── Provider Checkers ────────────────────────────────────────────────────────

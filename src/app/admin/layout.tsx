@@ -7,7 +7,8 @@ import { usePathname, useRouter } from 'next/navigation'
 import {
   LayoutDashboard, Package, PlusCircle, LogOut,
   ChevronLeft, ChevronRight, Truck, BarChart2,
-  Search, Bell, User, Menu, X, Settings, Banknote
+  Search, Bell, User, Menu, X, Settings, Banknote,
+  Image as ImageIcon
 } from 'lucide-react'
 import { useAuth } from '@/contexts/AuthContext'
 
@@ -16,6 +17,7 @@ const NAV_ITEMS = [
   { name: 'All Shipments',   href: '/admin',               icon: Package,         exact: true },
   { name: 'Create Shipment', href: '/admin/shipments/new', icon: PlusCircle,      exact: false },
   { name: 'Shipping Rates',  href: '/admin/rates',         icon: Banknote,        exact: false },
+  { name: 'Media Library',   href: '/admin/media',         icon: ImageIcon,       exact: false },
   { name: 'Analytics',       href: '/admin/analytics',     icon: BarChart2,       exact: false },
   { name: 'System Settings', href: '/admin/settings',      icon: Settings,       exact: false },
 ]

@@ -6,6 +6,7 @@ import {
   ALLOWED_IMAGE_MIME_TYPES,
   getStorageStatus,
 } from '@/lib/storage'
+import { createMediaItem, appendMediaItem } from '@/lib/media'
 
 export const dynamic = 'force-dynamic'
 
@@ -33,7 +34,7 @@ export async function POST(req: NextRequest) {
     if (!ALLOWED_IMAGE_MIME_TYPES.includes(mimeType)) {
       return NextResponse.json(
         {
-          error: `Invalid file format (${mimeType || 'unknown'}). Allowed formats: JPEG, PNG, WEBP, GIF, PDF.`,
+          error: `Invalid file format (${mimeType || 'unknown'}). Allowed formats: JPEG, PNG, WEBP, GIF, PDF, MP4, WEBM, MOV.`,
         },
         { status: 400 }
       )
@@ -58,6 +59,21 @@ export async function POST(req: NextRequest) {
       file.name || `photo_${Date.now()}.jpg`,
       mimeType
     )
+
+    // Record in media library — source from tracking number header if present
+    try {
+      const trackingNumber = req.headers.get('x-tracking-number') || undefined
+      const mediaItem = createMediaItem({
+        url: uploadResult.url,
+        fileName: uploadResult.fileName,
+        mimeType,
+        size: uploadResult.size,
+        source: trackingNumber || 'manual',
+      })
+      appendMediaItem(mediaItem)
+    } catch (mediaErr) {
+      console.warn('[API:UPLOAD] Failed to record upload in media library:', mediaErr)
+    }
 
     return NextResponse.json({
       success: true,
