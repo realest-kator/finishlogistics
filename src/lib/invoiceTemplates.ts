@@ -1,6 +1,16 @@
 import type { Consignment, InvoiceDetails } from './types'
 import { siteConfig } from '@/config/site'
 
+function esc(s: string | undefined | null): string {
+  if (!s) return ''
+  return String(s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#039;')
+}
+
 export function getFinishExpressInvoiceHtml(consignment: Consignment, invoice: InvoiceDetails): string {
   const { sender, receiver, packages } = consignment
   const charges = invoice.charges || { shipping: 120, fuel: 18, vatRate: 21, other: 0 }
@@ -18,7 +28,7 @@ export function getFinishExpressInvoiceHtml(consignment: Consignment, invoice: I
     : new Date(new Date(invoice.invoiceDate).getTime() + 30 * 24 * 60 * 60 * 1000).toLocaleDateString('en-GB', { day: '2-digit', month: '2-digit', year: '2-digit' })
 
   const signatureImgHtml = invoice.signatureData 
-    ? `<img src="${invoice.signatureData}" alt="Authorised Signature" style="max-height: 60px; max-width: 200px; display: block; margin-top: 10px;" />`
+    ? `<img src="${esc(invoice.signatureData)}" alt="Authorised Signature" style="max-height: 60px; max-width: 200px; display: block; margin-top: 10px;" />`
     : `<div style="border-bottom: 1px dashed #ccc; height: 40px; width: 150px; margin-top: 10px;"></div>`
 
   return `
@@ -98,11 +108,11 @@ export function getFinishExpressInvoiceHtml(consignment: Consignment, invoice: I
     <div class="grid-info">
       <div class="address-details">
         <div class="address-title">Invoice Address Details</div>
-        <strong>${sender.name}</strong><br/>
-        ${sender.address}<br/>
-        ${sender.city}, ${sender.state || ''} ${sender.postalCode || ''}<br/>
-        <strong>${sender.country.toUpperCase()}</strong><br/>
-        <span style="font-size:9px; color:#555;">Email: ${sender.email || '-'} | Phone: ${sender.phone || '-'}</span>
+        <strong>${esc(sender.name)}</strong><br/>
+        ${esc(sender.address)}<br/>
+        ${esc(sender.city)}, ${esc(sender.state || '')} ${esc(sender.postalCode || '')}<br/>
+        <strong>${esc(sender.country).toUpperCase()}</strong><br/>
+        <span style="font-size:9px; color:#555;">Email: ${esc(sender.email) || '-'} | Phone: ${esc(sender.phone) || '-'}</span>
       </div>
       
       <div class="meta-details">
@@ -125,7 +135,7 @@ export function getFinishExpressInvoiceHtml(consignment: Consignment, invoice: I
           </tr>
           <tr>
             <td class="label">Tracking Number</td>
-            <td class="value" style="color: #D40000;">${consignment.trackingNumber}</td>
+            <td class="value" style="color: #D40000;">${esc(consignment.trackingNumber)}</td>
           </tr>
         </table>
       </div>
@@ -218,11 +228,11 @@ export function getFinishExpressInvoiceHtml(consignment: Consignment, invoice: I
     <!-- Receiver Address Details -->
     <div class="section-title">Delivery Details (Consignee)</div>
     <div style="background: #fafafa; border: 1px solid #eee; padding: 12px; border-radius: 4px; margin-bottom: 20px;">
-      <strong>${receiver.name}</strong><br/>
-      ${receiver.address}<br/>
-      ${receiver.city}, ${receiver.state || ''} ${receiver.postalCode || ''}<br/>
-      <strong>${receiver.country.toUpperCase()}</strong><br/>
-      <span style="font-size:9px; color:#555;">Email: ${receiver.email || '-'} | Phone: ${receiver.phone || '-'}</span>
+      <strong>${esc(receiver.name)}</strong><br/>
+      ${esc(receiver.address)}<br/>
+      ${esc(receiver.city)}, ${esc(receiver.state || '')} ${esc(receiver.postalCode || '')}<br/>
+      <strong>${esc(receiver.country).toUpperCase()}</strong><br/>
+      <span style="font-size:9px; color:#555;">Email: ${esc(receiver.email) || '-'} | Phone: ${esc(receiver.phone) || '-'}</span>
     </div>
 
     <!-- Final summary calculation -->
@@ -285,7 +295,7 @@ export function getCommercialInvoiceHtml(consignment: Consignment, invoice: Invo
   const incoterm = invoice.incoterms || 'DDU'
 
   const signatureImgHtml = invoice.signatureData 
-    ? `<img src="${invoice.signatureData}" alt="Authorised Signature" style="max-height: 50px; max-width: 180px; display: block; margin-top: 5px;" />`
+    ? `<img src="${esc(invoice.signatureData)}" alt="Authorised Signature" style="max-height: 50px; max-width: 180px; display: block; margin-top: 5px;" />`
     : `<div style="border-bottom: 1px dashed #999; height: 35px; width: 140px; margin-top: 5px;"></div>`
 
   // Default Declarant Location to Receiver's City / Country
@@ -356,12 +366,12 @@ export function getCommercialInvoiceHtml(consignment: Consignment, invoice: Invo
         <div class="card-title">
           <span class="card-number">1</span> Shipper / Exporter
         </div>
-        <strong>Company Name:</strong> ${sender.name}<br/>
-        <strong>Address:</strong> ${sender.address}<br/>
-        <strong>City/Town:</strong> ${sender.city}<br/>
-        <strong>State/Country:</strong> ${sender.state || '-'} / ${sender.country.toUpperCase()}<br/>
-        <strong>Contact Person:</strong> ${sender.name}<br/>
-        <strong>Phone/Fax No:</strong> ${sender.phone || '-'}
+        <strong>Company Name:</strong> ${esc(sender.name)}<br/>
+        <strong>Address:</strong> ${esc(sender.address)}<br/>
+        <strong>City/Town:</strong> ${esc(sender.city)}<br/>
+        <strong>State/Country:</strong> ${esc(sender.state || '-')} / ${esc(sender.country).toUpperCase()}<br/>
+        <strong>Contact Person:</strong> ${esc(sender.name)}<br/>
+        <strong>Phone/Fax No:</strong> ${esc(sender.phone) || '-'}
       </div>
 
       <!-- 3. Ship To -->
@@ -369,12 +379,12 @@ export function getCommercialInvoiceHtml(consignment: Consignment, invoice: Invo
         <div class="card-title">
           <span class="card-number">3</span> Ship To (Receiver)
         </div>
-        <strong>Company Name:</strong> ${receiver.name}<br/>
-        <strong>Address:</strong> ${receiver.address}<br/>
-        <strong>City/Town:</strong> ${receiver.city}<br/>
-        <strong>State/Country:</strong> ${receiver.state || '-'} / ${receiver.country.toUpperCase()}<br/>
-        <strong>Contact Person:</strong> ${receiver.name}<br/>
-        <strong>Phone/Fax No:</strong> ${receiver.phone || '-'}
+        <strong>Company Name:</strong> ${esc(receiver.name)}<br/>
+        <strong>Address:</strong> ${esc(receiver.address)}<br/>
+        <strong>City/Town:</strong> ${esc(receiver.city)}<br/>
+        <strong>State/Country:</strong> ${esc(receiver.state || '-')} / ${esc(receiver.country).toUpperCase()}<br/>
+        <strong>Contact Person:</strong> ${esc(receiver.name)}<br/>
+        <strong>Phone/Fax No:</strong> ${esc(receiver.phone) || '-'}
       </div>
 
       <!-- 2. Airwaybill details -->
@@ -385,7 +395,7 @@ export function getCommercialInvoiceHtml(consignment: Consignment, invoice: Invo
         <table style="width: 100%; font-size: 9px; line-height: 1.4;">
           <tr>
             <td><strong>Airwaybill No:</strong></td>
-            <td style="color:#D40000; font-weight: bold; font-family: monospace; font-size: 11px;">${consignment.trackingNumber}</td>
+            <td style="color:#D40000; font-weight: bold; font-family: monospace; font-size: 11px;">${esc(consignment.trackingNumber)}</td>
           </tr>
           <tr>
             <td><strong>No. of Pieces:</strong></td>
@@ -413,10 +423,10 @@ export function getCommercialInvoiceHtml(consignment: Consignment, invoice: Invo
           <span class="card-number">4</span> Bill To (Duties & Taxes)
         </div>
         <strong>Billing Option:</strong> ${invoice.dutiesTaxesPaidBy === 'shipper' ? 'Bill to Shipper (DDP)' : 'Bill to Receiver (DDU)'}<br/>
-        <strong>Company Name:</strong> ${invoice.dutiesTaxesPaidBy === 'shipper' ? sender.name : receiver.name}<br/>
-        <strong>Address:</strong> ${invoice.dutiesTaxesPaidBy === 'shipper' ? sender.address : receiver.address}<br/>
-        <strong>Contact Email:</strong> ${invoice.dutiesTaxesPaidBy === 'shipper' ? sender.email : receiver.email}<br/>
-        <strong>Contact Phone:</strong> ${invoice.dutiesTaxesPaidBy === 'shipper' ? sender.phone : receiver.phone}
+        <strong>Company Name:</strong> ${invoice.dutiesTaxesPaidBy === 'shipper' ? esc(sender.name) : esc(receiver.name)}<br/>
+        <strong>Address:</strong> ${invoice.dutiesTaxesPaidBy === 'shipper' ? esc(sender.address) : esc(receiver.address)}<br/>
+        <strong>Contact Email:</strong> ${invoice.dutiesTaxesPaidBy === 'shipper' ? esc(sender.email) : esc(receiver.email)}<br/>
+        <strong>Contact Phone:</strong> ${invoice.dutiesTaxesPaidBy === 'shipper' ? esc(sender.phone) : esc(receiver.phone)}
       </div>
     </div>
 
@@ -438,8 +448,8 @@ export function getCommercialInvoiceHtml(consignment: Consignment, invoice: Invo
       <tbody>
         ${packages.map(p => `
           <tr>
-            <td>${p.description}</td>
-            <td style="font-family: monospace;">8517.13.00</td>
+            <td>${esc(p.description)}</td>
+            <td style="font-family: monospace;">${esc((p as any).hsTariffCode) || '8517.13.00'}</td>
             <td style="text-align: center;">1 Pc</td>
             <td style="text-align: center;">USD</td>
             <td style="text-align: right;">$${Number(p.value || 0).toFixed(2)}</td>
@@ -500,12 +510,12 @@ export function getCommercialInvoiceHtml(consignment: Consignment, invoice: Invo
       
       <div class="signature-grid">
         <div>
-          <strong>I, (Name):</strong> ${invoice.declarationName || 'Authorized Officer'}<br/>
+          <strong>I, (Name):</strong> ${esc(invoice.declarationName) || 'Authorized Officer'}<br/>
           <div class="signature-block">
             Name & Title of Declarant
           </div>
           <br/>
-          <strong>Company / Firm:</strong> ${sender.name}<br/>
+          <strong>Company / Firm:</strong> ${esc(sender.name)}<br/>
           <div class="signature-block">
             Exporter Company stamp
           </div>

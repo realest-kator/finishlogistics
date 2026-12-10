@@ -1,13 +1,28 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { cookies } from 'next/headers'
+import { verifyToken } from '@/lib/jwt'
 import { getConsignmentByTracking, recordPayment, saveToDisk } from '@/lib/supabase'
 
 export const dynamic = 'force-dynamic'
+
+async function authenticateAdmin(req: NextRequest): Promise<boolean> {
+  const cookieStore = cookies()
+  const token = cookieStore.get('admin_token')?.value || req.cookies.get('admin_token')?.value
+  if (!token) return false
+  const verified = await verifyToken(token)
+  return !!verified
+}
 
 export async function POST(
   req: NextRequest,
   { params }: { params: { tracking: string } }
 ) {
   try {
+    const isAuthenticated = await authenticateAdmin(req)
+    if (!isAuthenticated) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    }
+
     const body = await req.json()
     const { action, rejection_reason, verified_by } = body
 

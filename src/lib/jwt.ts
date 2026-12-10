@@ -5,11 +5,10 @@ function getSecretKey(): Uint8Array {
 
   if (!secret) {
     if (process.env.NODE_ENV === 'production') {
-      console.warn(
-        '[AUTH] WARNING: JWT_SECRET is not set. Falling back to default key. Set JWT_SECRET in your production environment variables.'
-      )
+      throw new Error('[AUTH] JWT_SECRET must be set in production.')
     }
-    return new TextEncoder().encode('fallback-finish-logistics-hardened-jwt-signing-secret-key-32-chars')
+    console.warn('[AUTH] JWT_SECRET not set — using insecure dev fallback.')
+    return new TextEncoder().encode('dev-only-fallback-not-for-production')
   }
 
   return new TextEncoder().encode(secret)

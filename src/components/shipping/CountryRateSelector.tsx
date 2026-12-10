@@ -5,10 +5,8 @@ import { useRouter } from 'next/navigation'
 import {
   Globe,
   Scale,
-  Calculator,
   ArrowRight,
   CheckCircle2,
-  Clock,
   RotateCcw,
   Box,
   Truck,
@@ -154,28 +152,23 @@ export default function CountryRateSelector({
   return (
     <div
       id="customer-country-rate-calculator"
-      className={`bg-white border border-zinc-200/80 rounded-2xl shadow-xl overflow-hidden ${className}`}
+      className={`bg-white border border-zinc-200/80 rounded overflow-hidden ${className}`}
     >
-      {/* Header Bar */}
-      <div className="bg-zinc-900 border-b border-zinc-800 px-6 py-4 text-white flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-2.5">
-          <div className="p-2 bg-finish-orange/20 text-finish-orange rounded-xl border border-finish-orange/30">
-            <Calculator className="w-5 h-5" />
-          </div>
-          <div>
-            <h3 className="text-base font-bold tracking-tight text-white flex items-center gap-2">
-              <span>Destination & Weight Selection</span>
-            </h3>
-            <p className="text-xs text-zinc-400">
-              Select destination country and enter shipment weight to calculate rates and queue your package for intake verification
-            </p>
-          </div>
+      {/* Header */}
+      <div className="px-6 py-5 border-b border-[var(--fl-border)] flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h3 className="text-base font-semibold text-zinc-900">
+            Destination &amp; Weight Selection
+          </h3>
+          <p className="text-xs text-zinc-500 mt-0.5">
+            Select destination country and enter shipment weight to calculate rates and queue your package for intake verification
+          </p>
         </div>
 
         <button
           type="button"
           onClick={handleReset}
-          className="text-xs font-semibold text-zinc-400 hover:text-white flex items-center gap-1 transition-colors px-2 py-1 rounded-lg hover:bg-zinc-800"
+          className="text-xs font-semibold text-zinc-400 hover:text-zinc-700 flex items-center gap-1 transition-colors px-2 py-1 rounded hover:bg-zinc-100"
           title="Reset Selector"
         >
           <RotateCcw className="w-3.5 h-3.5" />
@@ -347,7 +340,7 @@ export default function CountryRateSelector({
         {selectedCountry ? (
           <div
             id="rate-calculation-result-card"
-            className="p-5 bg-white border border-slate-200 border-l-4 border-l-finish-orange rounded-xl shadow-sm space-y-4"
+            className="p-5 bg-white border-t border-[var(--fl-border)] space-y-4"
           >
             {/* Header: Destination & Flag */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-slate-100">

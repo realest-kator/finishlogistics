@@ -2,11 +2,17 @@ import { NextRequest, NextResponse } from 'next/server'
 import { cookies } from 'next/headers'
 import { signToken } from '@/lib/jwt'
 import { ADMIN_CREDENTIALS } from '@/lib/constants'
+import { rateLimit } from '@/lib/rateLimit'
 
 export const dynamic = 'force-dynamic'
 
 export async function POST(req: NextRequest) {
   try {
+    const ip = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || '127.0.0.1'
+    if (!rateLimit(`login:${ip}`, 5, 15 * 60 * 1000)) {
+      return NextResponse.json({ success: false, error: 'Too many requests' }, { status: 429 })
+    }
+
     const body = await req.json().catch(() => ({}))
     const { email, password } = body
 

@@ -27,13 +27,6 @@ const config: Config = {
           'gray-light': '#e2e8f0',
           'gray-pale': '#f8fafc',
           white: '#ffffff',
-          // Aliases for seamless migration
-          yellow: '#f97316',
-          'yellow-dark': '#ea580c',
-          'yellow-light': '#ffedd5',
-          red: '#f97316',
-          'red-dark': '#ea580c',
-          'red-light': '#ffedd5',
         },
         logistics: {
           navy: {
@@ -102,7 +95,8 @@ const config: Config = {
         },
       },
       fontFamily: {
-        sans: ['Delivery', 'Helvetica Neue', 'Arial', 'system-ui', 'sans-serif'],
+        sans: ['var(--font-dm-sans)', 'Helvetica Neue', 'Arial', 'sans-serif'],
+        display: ['var(--font-fraunces)', 'Georgia', 'serif'],
         mono: ['JetBrains Mono', 'Courier New', 'monospace'],
       },
       animation: {
@@ -150,16 +144,9 @@ const config: Config = {
         'finish': '0 2px 8px 0 rgba(0,0,0,0.12)',
         'finish-md': '0 4px 16px 0 rgba(0,0,0,0.14)',
         'finish-lg': '0 8px 32px 0 rgba(0,0,0,0.16)',
-        'finish-yellow': '0 4px 16px 0 rgba(255, 204, 0, 0.4)',
-        'finish-red': '0 4px 16px 0 rgba(212, 0, 0, 0.25)',
         'logistics': '0 4px 6px -1px rgb(16 26 43 / 0.1), 0 2px 4px -2px rgb(16 26 43 / 0.1)',
         'logistics-lg': '0 10px 15px -3px rgb(16 26 43 / 0.1), 0 4px 6px -4px rgb(16 26 43 / 0.1)',
         'logistics-xl': '0 20px 25px -5px rgb(16 26 43 / 0.1), 0 8px 10px -6px rgb(16 26 43 / 0.1)',
-      },
-      backgroundImage: {
-        'finish-hero': 'linear-gradient(135deg, #FFCC00 0%, #FFD700 40%, #FFCC00 100%)',
-        'finish-red-gradient': 'linear-gradient(135deg, #D40000 0%, #AA0000 100%)',
-        'finish-dark': 'linear-gradient(135deg, #1a1a1a 0%, #333333 100%)',
       },
       borderRadius: {
         'finish': '4px',

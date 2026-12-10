@@ -60,7 +60,7 @@ export interface TranslationDict {
 
 export const TRANSLATIONS: Record<Locale, TranslationDict> = {
   en: {
-    heroTitle: 'The World\'s Most Trusted Express Delivery Network',
+    heroTitle: 'International Air Freight. Delivered.',
     heroSubtitle: 'Track your shipments with pinpoint accuracy across 220+ countries. From Tokyo to London, Sydney to Seoul, we deliver on time, every time.',
     trackLabel: 'Enter your tracking number(s)',
     trackBtn: 'Track',

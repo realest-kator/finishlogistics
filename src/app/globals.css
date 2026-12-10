@@ -1,8 +1,22 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+:root {
+  --fl-orange: #f97316;
+  --fl-orange-dark: #ea580c;
+  --fl-charcoal: #1e293b;
+  --fl-dark: #0f172a;
+  --fl-gray: #64748b;
+  --fl-gray-light: #e2e8f0;
+  --fl-pale: #f8fafc;
+  --fl-white: #ffffff;
+  --fl-border: rgba(15,23,42,0.08);
+  --fl-radius: 4px;
+  --fl-transition: 150ms ease;
+  --font-sans: var(--font-dm-sans), 'Helvetica Neue', Arial, sans-serif;
+  --font-display: var(--font-fraunces), Georgia, serif;
+}
 
 @layer base {
   *, *::before, *::after {
@@ -12,7 +26,7 @@
   }
 
   html {
-    font-family: 'Inter', 'Helvetica Neue', Arial, system-ui, sans-serif;
+    font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     scroll-behavior: smooth;
@@ -23,6 +37,7 @@
     color: #0f172a;
     line-height: 1.6;
     min-height: 100vh;
+    font-family: var(--font-sans);
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -66,11 +81,6 @@
            hover:shadow-md transition-shadow duration-200;
   }
 
-  /* ─── Finish Section header bar ─── */
-  .finish-section-bar {
-    @apply bg-finish-orange px-4 py-2 font-bold text-white text-sm uppercase tracking-wider;
-  }
-
   /* ─── Status indicator ─── */
   .status-dot-pulse {
     @apply relative w-3 h-3 rounded-full bg-finish-orange;
@@ -105,10 +115,9 @@
            bg-finish-orange transition-all duration-150 rounded cursor-pointer;
   }
 
-  /* ─── Shimmer loading skeleton ─── */
+  /* ─── Loading skeleton ─── */
   .skeleton {
-    @apply bg-gradient-to-r from-finish-gray-pale via-finish-gray-light to-finish-gray-pale
-           bg-[length:200%_100%] animate-shimmer rounded;
+    @apply animate-pulse bg-[var(--fl-gray-light)] rounded;
   }
 
   /* ─── Table row hover ─── */
@@ -129,6 +138,10 @@
   .ring-finish-orange-focus:focus {
     outline: 3px solid #f97316;
     outline-offset: 2px;
+  }
+
+  .font-display {
+    font-family: var(--font-display);
   }
 }
 

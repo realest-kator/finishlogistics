@@ -1,5 +1,7 @@
 import { NextResponse } from 'next/server'
+import { NextRequest } from 'next/server'
 import { fetchShipmentWithLogs } from '@/lib/supabase'
+import { rateLimit } from '@/lib/rateLimit'
 import type { Consignment } from '@/lib/types'
 
 export const dynamic = 'force-dynamic'
@@ -69,6 +71,11 @@ export async function GET(
   props: { params: Promise<{ id: string }> | { id: string } }
 ) {
   try {
+    const ip = (request as NextRequest).headers?.get('x-forwarded-for')?.split(',')[0]?.trim() || '127.0.0.1'
+    if (!rateLimit(`track:${ip}`, 60, 60 * 1000)) {
+      return NextResponse.json({ error: 'Too many requests' }, { status: 429 })
+    }
+
     const resolvedParams = await props.params
     const rawId = resolvedParams?.id || ''
     const trackingNumber = rawId.toUpperCase().trim()

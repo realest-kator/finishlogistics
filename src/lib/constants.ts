@@ -172,7 +172,7 @@ export const STATUS_ORDER: ShipmentStatus[] = [
 
 export const ADMIN_CREDENTIALS = {
   email: process.env.ADMIN_EMAIL || 'admin@finishlogistics.com',
-  password: process.env.ADMIN_PASSWORD || 'admin123',
+  password: process.env.ADMIN_PASSWORD || '',
 }
 
 export const TRACKING_NUMBER_PREFIX = 'CST'

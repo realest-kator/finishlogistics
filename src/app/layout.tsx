@@ -1,7 +1,21 @@
 import type { Metadata } from 'next'
+import { DM_Sans, Fraunces } from 'next/font/google'
 import './globals.css'
 import { ShipmentProvider } from '@/contexts/ShipmentContext'
 import { AuthProvider } from '@/contexts/AuthContext'
+
+const dmSans = DM_Sans({
+  subsets: ['latin'],
+  variable: '--font-dm-sans',
+  display: 'swap',
+})
+
+const fraunces = Fraunces({
+  subsets: ['latin'],
+  weight: ['400', '700'],
+  variable: '--font-fraunces',
+  display: 'swap',
+})
 
 export const dynamic = 'force-dynamic'
 
@@ -35,7 +49,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${dmSans.variable} ${fraunces.variable}`}>
       <body className="antialiased font-sans">
         <AuthProvider>
           <ShipmentProvider>
