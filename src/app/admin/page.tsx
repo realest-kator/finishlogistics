@@ -1,4 +1,4 @@
-'use client'
+﻿'use client'
 
 import React, { useState, useEffect, useMemo, useCallback } from 'react'
 import Link from 'next/link'
@@ -160,11 +160,11 @@ export default function AdminDashboardPage() {
     <div className="min-h-screen bg-zinc-100 flex flex-col font-sans">
       
       {/* Top Operations Bar */}
-      <header className="bg-zinc-900 text-white border-b-4 border-finish-red sticky top-0 z-40 px-4 sm:px-8 py-3.5 shadow-md">
+      <header className="bg-zinc-900 text-white border-b-4 border-[var(--fl-orange)] sticky top-0 z-40 px-4 sm:px-8 py-3.5 shadow-md">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           <div className="flex items-center gap-3">
             <Link href="/" className="flex items-center gap-2">
-              <span className="font-black text-sm text-finish-yellow tracking-wider">
+              <span className="font-black text-sm text-[var(--fl-orange)] tracking-wider">
                 FINISH LOGISTICS
               </span>
               <span className="text-zinc-500 font-mono text-xs">/</span>
@@ -182,7 +182,7 @@ export default function AdminDashboardPage() {
             </button>
             <Link
               href="/shipments/new"
-              className="px-3.5 py-1.5 bg-finish-red hover:bg-red-800 text-xs font-bold text-white rounded-lg flex items-center gap-1.5 shadow-sm"
+              className="px-3.5 py-1.5 bg-[var(--fl-orange)] hover:bg-[var(--fl-orange-dark)] text-xs font-bold text-white rounded-lg flex items-center gap-1.5 shadow-sm"
             >
               <PlusCircle className="w-3.5 h-3.5" />
               <span>New Consignment</span>
@@ -213,11 +213,11 @@ export default function AdminDashboardPage() {
           </div>
 
           <div className="bg-white border border-red-200 rounded-xl p-4 shadow-sm bg-red-50/40">
-            <p className="text-[11px] font-bold text-finish-red uppercase flex items-center gap-1">
-              <AlertTriangle className="w-3.5 h-3.5 text-finish-red" />
+            <p className="text-[11px] font-bold text-[var(--fl-orange)] uppercase flex items-center gap-1">
+              <AlertTriangle className="w-3.5 h-3.5 text-[var(--fl-orange)]" />
               <span>Awaiting Payment</span>
             </p>
-            <p className="text-2xl font-black text-finish-red mt-1">
+            <p className="text-2xl font-black text-[var(--fl-orange)] mt-1">
               {metrics?.awaitingPayment ?? shipments.filter(s => s.shipment_status === 'AWAITING_PAYMENT' || s.shipment_status === 'AWAITING_ADDITIONAL_PAYMENT').length}
             </p>
           </div>
@@ -266,7 +266,7 @@ export default function AdminDashboardPage() {
                 type="button"
                 onClick={() => setStatusTab('NEEDS_PAYMENT')}
                 className={`px-3 py-1.5 rounded-lg whitespace-nowrap transition-all ${
-                  statusTab === 'NEEDS_PAYMENT' ? 'bg-finish-red text-white' : 'bg-red-50 text-finish-red hover:bg-red-100'
+                  statusTab === 'NEEDS_PAYMENT' ? 'bg-[var(--fl-orange)] text-white' : 'bg-red-50 text-[var(--fl-orange)] hover:bg-red-100'
                 }`}
               >
                 Payment / Surcharge
@@ -299,7 +299,7 @@ export default function AdminDashboardPage() {
                 placeholder="Search AWB, Shipper, Receiver..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-9 pr-3 py-1.5 bg-zinc-50 border border-zinc-300 rounded-lg text-xs text-zinc-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-finish-yellow"
+                className="w-full pl-9 pr-3 py-1.5 bg-zinc-50 border border-zinc-300 rounded-lg text-xs text-zinc-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[var(--fl-orange)]"
               />
             </div>
 
@@ -310,7 +310,7 @@ export default function AdminDashboardPage() {
         <div className="bg-white border border-zinc-200 rounded-xl shadow-sm overflow-hidden">
           {loading ? (
             <div className="p-12 text-center text-zinc-500">
-              <RefreshCw className="w-6 h-6 animate-spin mx-auto mb-2 text-finish-red" />
+              <RefreshCw className="w-6 h-6 animate-spin mx-auto mb-2 text-[var(--fl-orange)]" />
               <p className="text-xs font-bold">Synchronizing active waybill records...</p>
             </div>
           ) : filteredShipments.length === 0 ? (
@@ -342,7 +342,7 @@ export default function AdminDashboardPage() {
                     return (
                       <tr key={s.id || s.trackingNumber} className="hover:bg-zinc-50/80 transition-colors">
                         <td className="px-4 py-3.5">
-                          <span className="font-mono font-black text-finish-red">
+                          <span className="font-mono font-black text-[var(--fl-orange)]">
                             {s.trackingNumber}
                           </span>
                           <p className="text-[10px] text-zinc-400 mt-0.5">
@@ -374,11 +374,11 @@ export default function AdminDashboardPage() {
                         </td>
                         <td className="px-4 py-3.5">
                           <p className="font-bold text-zinc-900">
-                            ₦{(s.price_final || s.price_estimated || 0).toLocaleString()}
+                            â‚¦{(s.price_final || s.price_estimated || 0).toLocaleString()}
                           </p>
                           {(s.balance_due || 0) > 0 ? (
-                            <p className="text-[11px] font-bold text-finish-red">
-                              Due: ₦{(s.balance_due || 0).toLocaleString()}
+                            <p className="text-[11px] font-bold text-[var(--fl-orange)]">
+                              Due: â‚¦{(s.balance_due || 0).toLocaleString()}
                             </p>
                           ) : (
                             <p className="text-[10px] font-bold text-emerald-700">Settled / Paid</p>
@@ -390,7 +390,7 @@ export default function AdminDashboardPage() {
                               isPendingVerification
                                 ? 'bg-amber-100 text-amber-900 border border-amber-300'
                                 : status === 'AWAITING_ADDITIONAL_PAYMENT'
-                                ? 'bg-red-100 text-finish-red border border-red-300'
+                                ? 'bg-red-100 text-[var(--fl-orange)] border border-red-300'
                                 : status === 'APPROVED'
                                 ? 'bg-emerald-100 text-emerald-800 border border-emerald-300'
                                 : 'bg-zinc-100 text-zinc-800'
@@ -405,7 +405,7 @@ export default function AdminDashboardPage() {
                             href={`/admin/shipments/${s.trackingNumber}`}
                             className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-bold transition-colors shadow-xs ${
                               isPendingVerification
-                                ? 'bg-finish-red text-white hover:bg-red-800'
+                                ? 'bg-[var(--fl-orange)] text-white hover:bg-[var(--fl-orange-dark)]'
                                 : 'bg-zinc-900 text-white hover:bg-black'
                             }`}
                           >
@@ -460,7 +460,7 @@ export default function AdminDashboardPage() {
                 onClick={() => setEditingShipment(null)}
                 className="text-zinc-400 hover:text-zinc-700 text-xs font-bold"
               >
-                ✕
+                âœ•
               </button>
             </div>
 
@@ -518,7 +518,7 @@ export default function AdminDashboardPage() {
                 <button
                   type="submit"
                   disabled={isUpdating}
-                  className="px-5 py-2 bg-finish-red text-white font-bold rounded-lg hover:bg-red-800 disabled:opacity-50"
+                  className="px-5 py-2 bg-[var(--fl-orange)] text-white font-bold rounded-lg hover:bg-[var(--fl-orange-dark)] disabled:opacity-50"
                 >
                   {isUpdating ? 'Recording Milestone...' : 'Save Milestone'}
                 </button>
@@ -531,3 +531,4 @@ export default function AdminDashboardPage() {
     </div>
   )
 }
+
