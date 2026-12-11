@@ -395,9 +395,9 @@ export default function CountryRateSelector({
                   type="button"
                   id="proceed-to-shipment-booking-btn"
                   onClick={handleProceedBooking}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 bg-finish-orange hover:bg-finish-orange-dark text-white font-bold text-sm uppercase tracking-wider rounded-xl shadow-md shadow-orange-500/20 transition-all hover:gap-3 active:scale-98"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 bg-[var(--fl-orange)] hover:bg-[var(--fl-orange-dark)] text-white font-semibold text-sm rounded transition-colors"
                 >
-                  <span>BOOK SHIPMENT TO {selectedCountry.country.toUpperCase()}</span>
+                  <span>Book shipment to {selectedCountry.country}</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
               </div>
