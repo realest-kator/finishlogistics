@@ -1,0 +1,102 @@
+name: Finish Logistics Keepalive & Health Ping
+
+on:
+  schedule:
+    # Run twice daily: midnight and noon UTC
+    - cron: '0 0,12 * * *'
+  workflow_dispatch:
+
+jobs:
+  keepalive:
+    runs-on: ubuntu-latest
+    name: Ping Finish Logistics Services
+
+    steps:
+      - name: Check Finish Logistics Supabase tables
+        env:
+          SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_SERVICE_ROLE_KEY" ]; then
+            echo "Supabase credentials not configured — skipping database ping."
+            exit 0
+          fi
+
+          SUPABASE_URL="${SUPABASE_URL%/}"
+          echo "Pinging Finish Logistics Supabase..."
+
+          CONSIGNMENTS_STATUS=$(curl --silent --show-error --max-time 20 \
+            --output /tmp/fl_consignments.json \
+            --write-out "%{http_code}" \
+            "${SUPABASE_URL}/rest/v1/consignments?select=id&limit=1" \
+            -H "apikey: ${SUPABASE_SERVICE_ROLE_KEY}" \
+            -H "Authorization: Bearer ${SUPABASE_SERVICE_ROLE_KEY}" || printf "000")
+
+          echo "consignments HTTP status: ${CONSIGNMENTS_STATUS}"
+          cat /tmp/fl_consignments.json 2>/dev/null || true
+
+          SETTINGS_STATUS=$(curl --silent --show-error --max-time 20 \
+            --output /tmp/fl_settings.json \
+            --write-out "%{http_code}" \
+            "${SUPABASE_URL}/rest/v1/system_settings?id=eq.default&select=id&limit=1" \
+            -H "apikey: ${SUPABASE_SERVICE_ROLE_KEY}" \
+            -H "Authorization: Bearer ${SUPABASE_SERVICE_ROLE_KEY}" || printf "000")
+
+          echo "system_settings HTTP status: ${SETTINGS_STATUS}"
+          cat /tmp/fl_settings.json 2>/dev/null || true
+
+          RATES_STATUS=$(curl --silent --show-error --max-time 20 \
+            --output /tmp/fl_rates.json \
+            --write-out "%{http_code}" \
+            "${SUPABASE_URL}/rest/v1/shipping_rates?select=id&limit=1" \
+            -H "apikey: ${SUPABASE_SERVICE_ROLE_KEY}" \
+            -H "Authorization: Bearer ${SUPABASE_SERVICE_ROLE_KEY}" || printf "000")
+
+          echo "shipping_rates HTTP status: ${RATES_STATUS}"
+          cat /tmp/fl_rates.json 2>/dev/null || true
+
+          if [ "$CONSIGNMENTS_STATUS" = "200" ] || [ "$SETTINGS_STATUS" = "200" ] || [ "$RATES_STATUS" = "200" ]; then
+            echo "Supabase ping succeeded — project is active."
+          else
+            echo "Warning: all Supabase pings returned non-200. Project may be paused or credentials may be wrong."
+          fi
+
+      - name: Ping Finish Logistics website
+        env:
+          SITE_URL: ${{ secrets.SITE_URL || 'https://finishlogistics.com' }}
+        run: |
+          SITE_URL="${SITE_URL%/}"
+          echo "Pinging ${SITE_URL}..."
+
+          HTTP_STATUS=$(curl --silent --show-error --max-time 20 \
+            --output /dev/null \
+            --write-out "%{http_code}" \
+            "$SITE_URL" || printf "000")
+
+          echo "Website HTTP status: ${HTTP_STATUS}"
+
+          if [ "$HTTP_STATUS" = "200" ]; then
+            echo "Finish Logistics website ping succeeded."
+          else
+            echo "Website returned HTTP ${HTTP_STATUS} — may be deploying or temporarily down."
+          fi
+
+      - name: Ping tracking API
+        env:
+          SITE_URL: ${{ secrets.SITE_URL || 'https://finishlogistics.com' }}
+        run: |
+          SITE_URL="${SITE_URL%/}"
+          echo "Pinging tracking API health..."
+
+          API_STATUS=$(curl --silent --show-error --max-time 20 \
+            --output /dev/null \
+            --write-out "%{http_code}" \
+            "${SITE_URL}/api/upload" || printf "000")
+
+          echo "API health HTTP status: ${API_STATUS}"
+
+          if [ "$API_STATUS" = "200" ]; then
+            echo "API health check succeeded."
+          else
+            echo "API returned HTTP ${API_STATUS}."
+          fi
