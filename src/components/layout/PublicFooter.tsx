@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import { siteConfig } from '@/config/site'
-import { Mail, Clock } from 'lucide-react'
+import { Mail, Clock, Instagram, Facebook, Twitter } from 'lucide-react'
 
 function WhatsAppIcon() {
   return (
@@ -120,6 +120,37 @@ export default function PublicFooter() {
           <p>
             &copy; {new Date().getFullYear()} {siteConfig.companyName}. All rights reserved.
           </p>
+          {/* Social links — only render when env vars are set */}
+          {(siteConfig.instagramUrl || siteConfig.facebookUrl || siteConfig.twitterUrl || siteConfig.whatsappNumber) && (
+            <div className="flex items-center gap-3">
+              {siteConfig.instagramUrl && (
+                <a href={siteConfig.instagramUrl} target="_blank" rel="noopener noreferrer" aria-label="Instagram"
+                  className="text-slate-500 hover:text-white transition-colors">
+                  <Instagram className="w-4 h-4" />
+                </a>
+              )}
+              {siteConfig.facebookUrl && (
+                <a href={siteConfig.facebookUrl} target="_blank" rel="noopener noreferrer" aria-label="Facebook"
+                  className="text-slate-500 hover:text-white transition-colors">
+                  <Facebook className="w-4 h-4" />
+                </a>
+              )}
+              {siteConfig.twitterUrl && (
+                <a href={siteConfig.twitterUrl} target="_blank" rel="noopener noreferrer" aria-label="Twitter / X"
+                  className="text-slate-500 hover:text-white transition-colors">
+                  <Twitter className="w-4 h-4" />
+                </a>
+              )}
+              {siteConfig.whatsappNumber && (
+                <a
+                  href={`https://wa.me/${siteConfig.whatsappNumber.replace(/\D/g, '')}?text=${encodeURIComponent(siteConfig.whatsappMessage || '')}`}
+                  target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"
+                  className="text-slate-500 hover:text-[#25D366] transition-colors">
+                  <WhatsAppIcon />
+                </a>
+              )}
+            </div>
+          )}
         </div>
 
       </div>
