@@ -51,17 +51,11 @@ export default function FAQPage() {
   return (
     <>
       {/* Hero */}
-      <section className="bg-finish-charcoal text-white py-12 border-b-2 border-finish-orange">
+      <section className="bg-finish-charcoal text-white py-16 border-b border-slate-700">
         <div className="max-w-4xl mx-auto px-4 sm:px-6">
-          <div className="flex items-center gap-3 mb-3">
-            <div className="w-10 h-10 bg-finish-orange rounded flex items-center justify-center">
-              <FileText className="w-5 h-5 text-white" />
-            </div>
-            <span className="text-finish-orange text-xs font-bold uppercase tracking-widest">Support Center</span>
-          </div>
-          <h1 className="text-3xl sm:text-4xl font-black mb-3">Frequently Asked Questions</h1>
-          <p className="text-gray-300 text-base max-w-2xl leading-relaxed">
-            Answers to frequent questions regarding {siteConfig.name} shipment tracking, weight verification, customs brokerage, and claims.
+          <h1 className="text-3xl sm:text-4xl font-bold mb-3">Frequently Asked Questions</h1>
+          <p className="text-slate-300 text-base max-w-2xl leading-relaxed">
+            Answers to common questions about {siteConfig.name} shipment tracking, weight verification, customs brokerage, and claims.
           </p>
         </div>
       </section>
@@ -69,8 +63,7 @@ export default function FAQPage() {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 py-12 space-y-10">
         {FAQS.map((section) => (
           <section key={section.category}>
-            <h2 className="text-lg font-black text-finish-charcoal mb-4 flex items-center gap-2">
-              <span className="w-1 h-5 bg-finish-orange rounded-full inline-block" />
+            <h2 className="text-lg font-semibold text-finish-charcoal mb-4">
               {section.category}
             </h2>
             <div className="space-y-2">
@@ -78,7 +71,7 @@ export default function FAQPage() {
                 const key = `${section.category}-${i}`
                 const isOpen = !!openItems[key]
                 return (
-                  <div key={key} className="bg-white border border-gray-200 rounded shadow-sm overflow-hidden">
+                  <div key={key} className="border-b border-[var(--fl-border)] last:border-0">
                     <button
                       onClick={() => toggle(key)}
                       className="w-full text-left px-5 py-4 flex items-start justify-between gap-3 hover:bg-gray-50 transition-colors"
@@ -103,24 +96,21 @@ export default function FAQPage() {
         ))}
 
         {/* Still need help */}
-        <section className="bg-finish-charcoal text-white border border-slate-700 rounded p-6 flex flex-col sm:flex-row gap-5 items-start">
-          <div className="w-12 h-12 bg-finish-orange rounded flex items-center justify-center flex-shrink-0">
-            <Clock className="w-6 h-6 text-white" />
-          </div>
+        <section className="border border-[var(--fl-border)] rounded p-6 flex flex-col sm:flex-row gap-5 items-start">
           <div>
-            <h3 className="font-black text-white text-base mb-1">Still have questions?</h3>
-            <p className="text-gray-300 text-sm mb-4">
-              Our customer support specialists are on standby to assist with shipment bookings and line-haul inquiries.
+            <h3 className="font-semibold text-finish-charcoal text-base mb-1">Still have questions?</h3>
+            <p className="text-slate-500 text-sm mb-4">
+              Our customer support team is on standby to assist with shipment bookings and inquiries.
             </p>
             <div className="flex flex-wrap gap-3">
-              <Link href="/support/claims" className="bg-finish-orange text-white font-bold text-xs px-4 py-2.5 rounded hover:bg-finish-orange-dark transition-colors">
-                File a Claim
+              <Link href="/support/claims" className="inline-flex items-center bg-[var(--fl-orange)] text-white font-semibold text-xs px-4 py-2.5 rounded hover:bg-[var(--fl-orange-dark)] transition-colors">
+                File a claim
               </Link>
-              <Link href="/support/track-and-trace" className="bg-slate-700 text-white font-bold text-xs px-4 py-2.5 rounded hover:bg-slate-600 transition-colors">
-                Tracking Help
+              <Link href="/support/track-and-trace" className="inline-flex items-center border border-[var(--fl-border)] text-finish-charcoal font-semibold text-xs px-4 py-2.5 rounded hover:border-[var(--fl-orange)] transition-colors">
+                Tracking help
               </Link>
-              <Link href="/tracking" className="border border-slate-500 text-slate-200 font-bold text-xs px-4 py-2.5 rounded hover:bg-slate-800 transition-colors">
-                Track Shipment
+              <Link href="/tracking" className="inline-flex items-center border border-[var(--fl-border)] text-finish-charcoal font-semibold text-xs px-4 py-2.5 rounded hover:border-[var(--fl-orange)] transition-colors">
+                Track shipment
               </Link>
             </div>
           </div>

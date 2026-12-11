@@ -1131,7 +1131,7 @@ export default function NewShipmentPage() {
                   {/* DIRECT MEDIA UPLOAD COMPONENT (Requirement 3) */}
                   <div>
                     <label className="block font-bold text-zinc-700 mb-1.5">
-                      Upload Package Goods Photo (JPEG, PNG, WEBP - Max 5MB)
+                      Upload package goods photo (JPEG, PNG, WEBP — max 10 MB)
                     </label>
 
                     {imagePreviewUrl ? (

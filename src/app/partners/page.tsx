@@ -2,6 +2,7 @@ import { Metadata } from 'next'
 import PublicHeader from '@/components/layout/PublicHeader'
 import PublicFooter from '@/components/layout/PublicFooter'
 import { Globe, Handshake, Truck, Plane } from 'lucide-react'
+import { siteConfig } from '@/config/site'
 
 export const metadata: Metadata = {
   title: 'Global Partners | Finish Logistics',
@@ -10,66 +11,64 @@ export const metadata: Metadata = {
 
 export default function PartnersPage() {
   return (
-    <div className="min-h-screen bg-zinc-50 flex flex-col font-sans">
+    <div className="min-h-screen bg-white flex flex-col font-sans">
       <PublicHeader />
 
-      <main className="flex-1 max-w-5xl mx-auto px-4 py-12 sm:px-6 lg:px-8 w-full">
-        <div className="mb-10 text-center">
-          <div className="inline-flex items-center justify-center w-14 h-14 bg-finish-orange/10 rounded-xl mb-4">
-            <Globe className="w-7 h-7 text-finish-orange" />
-          </div>
-          <h1 className="text-3xl sm:text-4xl font-black text-zinc-900 tracking-tight mb-3">
-            Global Commercial Partners
+      <main className="flex-1 max-w-5xl mx-auto px-4 py-16 sm:px-6 lg:px-8 w-full">
+
+        <div className="mb-12">
+          <h1 className="text-3xl sm:text-4xl font-bold text-zinc-900 tracking-tight mb-3">
+            Global commercial partners
           </h1>
-          <p className="text-zinc-500 max-w-xl mx-auto text-sm sm:text-base">
-            Finish Logistics operates through a trusted network of international airline carriers, freight forwarders, and customs clearance agents across 220+ countries.
+          <p className="text-zinc-500 max-w-xl text-sm sm:text-base leading-relaxed">
+            {siteConfig.name} operates through a trusted network of international airline carriers, freight forwarders, and customs clearance agents.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+        <div className="divide-y divide-[var(--fl-border)]">
           {[
             {
               icon: Plane,
-              title: 'Airline Cargo Partners',
+              title: 'Airline cargo partners',
               desc: 'We maintain commercial cargo agreements with major international carriers ensuring priority freight uplift and reliable transit schedules.',
             },
             {
               icon: Truck,
-              title: 'Ground & Last-Mile Partners',
-              desc: 'Our last-mile delivery network covers door-to-door delivery across Europe, North America, Asia, and Africa via trusted regional partners.',
+              title: 'Ground & last-mile partners',
+              desc: 'Our last-mile delivery network covers door-to-door delivery across Europe and North America via trusted regional courier partners.',
             },
             {
               icon: Handshake,
-              title: 'Customs & Clearance Agents',
+              title: 'Customs & clearance agents',
               desc: 'Licensed customs brokerage agents in destination countries ensure compliant and expedited clearance for all consignment types.',
             },
-          ].map((item, i) => (
-            <div
-              key={i}
-              className="bg-white border border-zinc-200 rounded-xl p-6 shadow-xs hover:shadow-md transition-shadow"
-            >
-              <div className="w-10 h-10 bg-finish-orange/10 rounded-lg flex items-center justify-center mb-4">
-                <item.icon className="w-5 h-5 text-finish-orange" />
+          ].map((item) => (
+            <div key={item.title} className="flex gap-5 py-6">
+              <item.icon className="w-5 h-5 text-[var(--fl-orange)] flex-shrink-0 mt-0.5" />
+              <div>
+                <h2 className="font-semibold text-zinc-900 text-sm mb-1">{item.title}</h2>
+                <p className="text-zinc-500 text-sm leading-relaxed">{item.desc}</p>
               </div>
-              <h2 className="font-bold text-zinc-900 text-sm mb-2">{item.title}</h2>
-              <p className="text-xs text-zinc-500 leading-relaxed">{item.desc}</p>
             </div>
           ))}
         </div>
 
-        <div className="mt-12 bg-zinc-900 text-white rounded-2xl p-8 text-center">
-          <h2 className="text-xl font-black mb-2">Partner With Finish Logistics</h2>
-          <p className="text-zinc-400 text-sm max-w-md mx-auto mb-5">
-            Are you an airline, freight company, or last-mile delivery provider? Contact our commercial partnerships team.
-          </p>
+        <div className="mt-14 border-t border-[var(--fl-border)] pt-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
+          <div>
+            <h2 className="text-base font-semibold text-zinc-900 mb-1">Partner with {siteConfig.name}</h2>
+            <p className="text-zinc-500 text-sm max-w-md">
+              Are you an airline, freight company, or last-mile delivery provider? Contact our commercial partnerships team.
+            </p>
+          </div>
           <a
-            href="mailto:partnerships@finishlogistics.com"
-            className="inline-flex items-center gap-2 px-6 py-3 bg-finish-orange hover:bg-orange-600 text-white font-bold text-sm rounded-xl transition-colors"
+            href={`mailto:${siteConfig.supportEmail}`}
+            className="flex-shrink-0 inline-flex items-center gap-2 px-5 py-2.5 bg-[var(--fl-orange)] hover:bg-[var(--fl-orange-dark)] text-white font-semibold text-sm rounded transition-colors"
           >
             <Globe className="w-4 h-4" />
-            Contact Partnerships Team
+            Contact partnerships
           </a>
         </div>
+
       </main>
 
       <PublicFooter />

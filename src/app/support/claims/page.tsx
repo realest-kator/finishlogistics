@@ -7,17 +7,11 @@ export default function ClaimsPage() {
   return (
     <>
       {/* Hero */}
-      <section className="bg-finish-charcoal text-white py-12 border-b-2 border-finish-orange">
+      <section className="bg-finish-charcoal text-white py-16 border-b border-slate-700">
         <div className="max-w-4xl mx-auto px-4 sm:px-6">
-          <div className="flex items-center gap-3 mb-3">
-            <div className="w-10 h-10 bg-finish-orange rounded flex items-center justify-center">
-              <FileText className="w-5 h-5 text-white" />
-            </div>
-            <span className="text-finish-orange text-xs font-bold uppercase tracking-widest">Support Center</span>
-          </div>
-          <h1 className="text-3xl sm:text-4xl font-black mb-3">File a Claims Request</h1>
-          <p className="text-gray-300 text-base max-w-2xl leading-relaxed">
-            If your Finish Logistics shipment arrived damaged, is missing contents, or has been lost in transit, you may be entitled to compensation. Complete the form below and our claims team will investigate within 10 to 14 business days.
+          <h1 className="text-3xl sm:text-4xl font-bold mb-3">File a Claims Request</h1>
+          <p className="text-slate-300 text-base max-w-2xl leading-relaxed">
+            If your shipment arrived damaged, is missing contents, or has been lost in transit, complete the form below and our claims team will investigate within 10–14 business days.
           </p>
         </div>
       </section>
@@ -27,10 +21,8 @@ export default function ClaimsPage() {
 
           {/* Info sidebar */}
           <div className="lg:col-span-1 space-y-5">
-            <div className="bg-white border border-gray-200 rounded p-5 shadow-sm">
-              <h3 className="font-black text-finish-charcoal text-sm mb-3 flex items-center gap-2">
-                <Shield className="w-4 h-4 text-finish-orange" /> What Can Be Claimed
-              </h3>
+            <div className="border border-[var(--fl-border)] rounded p-5">
+              <h3 className="font-semibold text-finish-charcoal text-sm mb-3">What can be claimed</h3>
               <ul className="space-y-2 text-xs text-gray-600">
                 {['Physical damage to shipment contents', 'Loss of entire shipment', 'Missing items from a delivered package', 'Significant delay causing verifiable loss', 'Damage to packaging with intact contents'].map(item => (
                   <li key={item} className="flex items-start gap-2">
@@ -41,10 +33,8 @@ export default function ClaimsPage() {
               </ul>
             </div>
 
-            <div className="bg-slate-50 border border-slate-200 rounded p-5">
-              <h3 className="font-black text-finish-charcoal text-sm mb-2 flex items-center gap-2">
-                <Clock className="w-4 h-4 text-finish-orange" /> Filing Deadlines
-              </h3>
+            <div className="border border-[var(--fl-border)] rounded p-5">
+              <h3 className="font-semibold text-finish-charcoal text-sm mb-2">Filing deadlines</h3>
               <ul className="space-y-2 text-xs text-gray-700">
                 <li><span className="font-bold">Damage:</span> Within 14 days of delivery</li>
                 <li><span className="font-bold">Loss:</span> Within 30 days of expected delivery date</li>
@@ -52,10 +42,8 @@ export default function ClaimsPage() {
               </ul>
             </div>
 
-            <div className="bg-orange-50 border border-orange-200 rounded p-5">
-              <h3 className="font-black text-finish-charcoal text-sm mb-2 flex items-center gap-2">
-                <AlertCircle className="w-4 h-4 text-finish-orange" /> Before You Submit
-              </h3>
+            <div className="border border-[var(--fl-border)] rounded p-5">
+              <h3 className="font-semibold text-finish-charcoal text-sm mb-2">Before you submit</h3>
               <ul className="space-y-1.5 text-xs text-gray-700">
                 <li>Retain all original packaging</li>
                 <li>Take photographs of damage</li>
@@ -64,8 +52,8 @@ export default function ClaimsPage() {
               </ul>
             </div>
 
-            <div className="bg-white border border-gray-200 rounded p-5 shadow-sm">
-              <h3 className="font-black text-finish-charcoal text-sm mb-2">Processing Timeline</h3>
+            <div className="border border-[var(--fl-border)] rounded p-5">
+              <h3 className="font-semibold text-finish-charcoal text-sm mb-3">Processing timeline</h3>
               <div className="space-y-3">
                 {[
                   { label: 'Submission confirmed', time: 'Immediately' },
@@ -88,16 +76,16 @@ export default function ClaimsPage() {
 
           {/* Claim Form */}
           <div className="lg:col-span-2">
-            <div className="bg-white border border-gray-200 rounded shadow-sm overflow-hidden">
-              <div className="bg-finish-charcoal px-6 py-4 border-b-2 border-finish-orange">
-                <h2 className="text-white font-black text-base">Claims Submission Form</h2>
-                <p className="text-gray-300 text-xs mt-0.5">All fields marked with * are required</p>
+            <div className="border border-[var(--fl-border)] rounded overflow-hidden">
+              <div className="bg-finish-charcoal px-6 py-4 border-b border-slate-700">
+                <h2 className="text-white font-semibold text-base">Claims submission form</h2>
+                <p className="text-slate-400 text-xs mt-0.5">All fields marked with * are required</p>
               </div>
               <form className="p-6 space-y-5" onSubmit={e => e.preventDefault()}>
 
                 {/* Shipment Info */}
                 <fieldset>
-                  <legend className="text-xs font-black text-finish-charcoal uppercase tracking-wider mb-3 border-b border-gray-100 pb-1 w-full">Shipment Details</legend>
+                  <legend className="text-xs font-semibold text-zinc-700 mb-3 border-b border-[var(--fl-border)] pb-1 w-full">Shipment details</legend>
                   <div className="grid sm:grid-cols-2 gap-4">
                     <div>
                       <label className="block text-xs font-bold text-gray-700 mb-1">Tracking Number <span className="text-finish-orange">*</span></label>
@@ -135,7 +123,7 @@ export default function ClaimsPage() {
 
                 {/* Claimant Info */}
                 <fieldset>
-                  <legend className="text-xs font-black text-finish-charcoal uppercase tracking-wider mb-3 border-b border-gray-100 pb-1 w-full">Claimant Information</legend>
+                  <legend className="text-xs font-semibold text-zinc-700 mb-3 border-b border-[var(--fl-border)] pb-1 w-full">Claimant information</legend>
                   <div className="grid sm:grid-cols-2 gap-4">
                     <div>
                       <label className="block text-xs font-bold text-gray-700 mb-1">Full Name <span className="text-finish-orange">*</span></label>
@@ -163,7 +151,7 @@ export default function ClaimsPage() {
 
                 {/* Description */}
                 <fieldset>
-                  <legend className="text-xs font-black text-finish-charcoal uppercase tracking-wider mb-3 border-b border-gray-100 pb-1 w-full">Incident Description</legend>
+                  <legend className="text-xs font-semibold text-zinc-700 mb-3 border-b border-[var(--fl-border)] pb-1 w-full">Incident description</legend>
                   <div className="space-y-4">
                     <div>
                       <label className="block text-xs font-bold text-gray-700 mb-1">Describe what happened <span className="text-finish-orange">*</span></label>
