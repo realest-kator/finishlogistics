@@ -23,12 +23,12 @@ export default function PublicFooter() {
           <div className="space-y-4">
             <div>
               <Image
-                src="/logo.jpg"
+                src="/logo.png"
                 alt={siteConfig.name}
                 width={160}
                 height={44}
                 unoptimized
-                className="h-10 w-auto object-contain rounded"
+                className="h-10 w-auto object-contain brightness-0 invert"
               />
             </div>
             <p className="text-slate-400 text-xs leading-relaxed">
