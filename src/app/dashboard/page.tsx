@@ -1,4 +1,5 @@
 ﻿'use client'
+'use client'
 
 import React, { useState, useEffect, useMemo } from 'react'
 import Link from 'next/link'
@@ -22,6 +23,7 @@ import {
   Check,
   UploadCloud,
   FileCheck,
+  Mail,
 } from 'lucide-react'
 import PublicHeader from '@/components/layout/PublicHeader'
 import PublicFooter from '@/components/layout/PublicFooter'
@@ -40,6 +42,107 @@ interface PublicBankSettings {
   isPaystackConfigured: boolean
   company_name?: string
   support_email?: string
+}
+
+// ─── Email Lookup Component ───────────────────────────────────────────────────
+function EmailLookupForm({
+  onFound,
+  compact = false,
+}: {
+  onFound: (shipments: any[]) => void
+  compact?: boolean
+}) {
+  const [email, setEmail] = useState('')
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState('')
+  const [done, setDone] = useState(false)
+  const [foundCount, setFoundCount] = useState(0)
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setError('')
+    setDone(false)
+    if (!email.trim()) { setError('Enter your booking email address.'); return }
+
+    setLoading(true)
+    try {
+      const res = await fetch('/api/shipments/lookup', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: email.trim() }),
+      })
+      const data = await res.json()
+      if (!res.ok || !data.success) {
+        setError(data.error || 'Lookup failed. Please try again.')
+        return
+      }
+      const found: any[] = data.shipments || []
+      setFoundCount(found.length)
+      setDone(true)
+      if (found.length > 0) onFound(found)
+    } catch {
+      setError('Network error. Please try again.')
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  if (compact) {
+    return (
+      <div>
+        <p className="text-xs text-zinc-500 mb-3 flex items-center gap-1.5">
+          <Mail className="w-3.5 h-3.5" />
+          Booked from another device? Find shipments by email.
+        </p>
+        <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-2 max-w-md">
+          <input
+            type="email"
+            value={email}
+            onChange={e => { setEmail(e.target.value); setError(''); setDone(false) }}
+            placeholder="Your booking email address"
+            className="flex-1 px-3 py-2 bg-white border border-zinc-300 rounded text-sm focus:outline-none focus:ring-2 focus:ring-[var(--fl-orange)] focus:border-[var(--fl-orange)]"
+            disabled={loading}
+          />
+          <button
+            type="submit"
+            disabled={loading}
+            className="px-4 py-2 bg-[var(--fl-orange)] hover:bg-[var(--fl-orange-dark)] text-white text-xs font-semibold rounded transition-colors disabled:opacity-50"
+          >
+            {loading ? 'Searching...' : 'Find shipments'}
+          </button>
+        </form>
+        {error && <p className="text-xs text-red-500 mt-1">{error}</p>}
+        {done && foundCount === 0 && <p className="text-xs text-zinc-500 mt-1">No shipments found for that email.</p>}
+        {done && foundCount > 0 && <p className="text-xs text-emerald-600 mt-1">Found {foundCount} shipment{foundCount !== 1 ? 's' : ''} — added to your list above.</p>}
+      </div>
+    )
+  }
+
+  return (
+    <div className="max-w-sm mx-auto">
+      <p className="text-xs text-zinc-500 mb-3">Enter the email address you used when booking to find your shipments.</p>
+      <form onSubmit={handleSubmit} className="space-y-2">
+        <input
+          type="email"
+          value={email}
+          onChange={e => { setEmail(e.target.value); setError(''); setDone(false) }}
+          placeholder="Your booking email address"
+          className="w-full px-3 py-2.5 bg-white border border-zinc-300 rounded text-sm focus:outline-none focus:ring-2 focus:ring-[var(--fl-orange)] focus:border-[var(--fl-orange)]"
+          disabled={loading}
+        />
+        <button
+          type="submit"
+          disabled={loading}
+          className="w-full px-4 py-2.5 bg-[var(--fl-orange)] hover:bg-[var(--fl-orange-dark)] text-white text-sm font-semibold rounded transition-colors disabled:opacity-50"
+        >
+          {loading ? 'Searching...' : 'Find my shipments'}
+        </button>
+      </form>
+      {error && <p className="text-xs text-red-500 mt-2">{error}</p>}
+      {done && foundCount === 0 && <p className="text-xs text-zinc-500 mt-2">No shipments found for that email address.</p>}
+      {done && foundCount > 0 && <p className="text-xs text-emerald-600 mt-2">Found {foundCount} shipment{foundCount !== 1 ? 's' : ''}.</p>}
+    </div>
+  )
 }
 
 export default function CustomerDashboardPage() {
@@ -398,21 +501,32 @@ export default function CustomerDashboardPage() {
               <p className="text-xs font-bold">Loading your consignments...</p>
             </div>
           ) : filteredShipments.length === 0 ? (
-            <div className="p-12 text-center">
+            <div className="p-10 text-center">
               <Package className="w-10 h-10 text-zinc-300 mx-auto mb-3" />
               <p className="text-base font-bold text-zinc-900">No consignments found</p>
-              <p className="text-xs text-zinc-500 max-w-sm mx-auto mt-1 mb-4">
+              <p className="text-xs text-zinc-500 max-w-sm mx-auto mt-1 mb-6">
                 {searchQuery || statusFilter !== 'all'
                   ? 'No consignments match your current search or filter criteria.'
-                  : 'You have not registered any shipments yet.'}
+                  : 'No shipments on this device. Use your booking email to find them.'}
               </p>
-              <Link
-                href="/shipments/new"
-                className="inline-flex items-center gap-1.5 px-4 py-2 bg-[var(--fl-orange)] text-white text-xs font-bold rounded hover:bg-[var(--fl-orange-dark)]"
-              >
-                <PlusCircle className="w-3.5 h-3.5" />
-                <span>Book Your First Consignment</span>
-              </Link>
+              {!searchQuery && statusFilter === 'all' && (
+                <EmailLookupForm onFound={(found) => {
+                  setShipments(prev => {
+                    const existing = new Set(prev.map(s => s.trackingNumber))
+                    const newOnes = found.filter((s: any) => !existing.has(s.trackingNumber))
+                    return [...prev, ...newOnes]
+                  })
+                }} />
+              )}
+              <div className="mt-6 pt-6 border-t border-zinc-100">
+                <Link
+                  href="/shipments/new"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 bg-[var(--fl-orange)] text-white text-xs font-bold rounded hover:bg-[var(--fl-orange-dark)]"
+                >
+                  <PlusCircle className="w-3.5 h-3.5" />
+                  <span>Book a new consignment</span>
+                </Link>
+              </div>
             </div>
           ) : (
             <div className="divide-y divide-zinc-100">
@@ -563,6 +677,22 @@ export default function CustomerDashboardPage() {
             </div>
           )}
         </div>
+
+        {/* Find shipments from another device */}
+        {shipments.length > 0 && statusFilter === 'all' && !searchQuery && (
+          <div className="mt-6 border-t border-[var(--fl-border)] pt-6">
+            <EmailLookupForm
+              compact
+              onFound={(found) => {
+                setShipments(prev => {
+                  const existing = new Set(prev.map(s => s.trackingNumber))
+                  const newOnes = found.filter((s: any) => !existing.has(s.trackingNumber))
+                  return newOnes.length > 0 ? [...prev, ...newOnes] : prev
+                })
+              }}
+            />
+          </div>
+        )}
 
       </main>
 
