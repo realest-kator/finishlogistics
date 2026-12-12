@@ -23,6 +23,7 @@ const BASE = process.env.NEXT_PUBLIC_APP_URL || 'https://finishlogistics.com'
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE),
+  alternates: { canonical: BASE },
   title: {
     default: 'Finish Logistics — International Air Freight & Express Shipping',
     template: '%s | Finish Logistics',

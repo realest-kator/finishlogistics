@@ -3,6 +3,8 @@ import PublicHeader from '@/components/layout/PublicHeader'
 import PublicFooter from '@/components/layout/PublicFooter'
 import { Globe, Handshake, Truck, Plane } from 'lucide-react'
 import { siteConfig } from '@/config/site'
+import Reveal from '@/components/ui/Reveal'
+import { StaggerReveal, StaggerItem } from '@/components/ui/StaggerReveal'
 
 export const metadata: Metadata = {
   title: 'Global Partners | Finish Logistics',
@@ -25,7 +27,7 @@ export default function PartnersPage() {
           </p>
         </div>
 
-        <div className="divide-y divide-[var(--fl-border)]">
+        <StaggerReveal className="divide-y divide-[var(--fl-border)]">
           {[
             {
               icon: Plane,
@@ -43,17 +45,19 @@ export default function PartnersPage() {
               desc: 'Licensed customs brokerage agents in destination countries ensure compliant and expedited clearance for all consignment types.',
             },
           ].map((item) => (
-            <div key={item.title} className="flex gap-5 py-6">
-              <item.icon className="w-5 h-5 text-[var(--fl-orange)] flex-shrink-0 mt-0.5" />
-              <div>
-                <h2 className="font-semibold text-zinc-900 text-sm mb-1">{item.title}</h2>
-                <p className="text-zinc-500 text-sm leading-relaxed">{item.desc}</p>
+            <StaggerItem key={item.title}>
+              <div className="flex gap-5 py-6">
+                <item.icon className="w-5 h-5 text-[var(--fl-orange)] flex-shrink-0 mt-0.5" />
+                <div>
+                  <h2 className="font-semibold text-zinc-900 text-sm mb-1">{item.title}</h2>
+                  <p className="text-zinc-500 text-sm leading-relaxed">{item.desc}</p>
+                </div>
               </div>
-            </div>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerReveal>
 
-        <div className="mt-14 border-t border-[var(--fl-border)] pt-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
+        <Reveal className="mt-14 border-t border-[var(--fl-border)] pt-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
           <div>
             <h2 className="text-base font-semibold text-zinc-900 mb-1">Partner with {siteConfig.name}</h2>
             <p className="text-zinc-500 text-sm max-w-md">
@@ -67,7 +71,7 @@ export default function PartnersPage() {
             <Globe className="w-4 h-4" />
             Contact partnerships
           </a>
-        </div>
+        </Reveal>
 
       </main>
 

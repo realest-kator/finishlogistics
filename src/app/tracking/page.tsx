@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation'
 import { Search, ArrowRight, Scale, Clock, CheckCircle2 } from 'lucide-react'
 import PublicHeader from '@/components/layout/PublicHeader'
 import PublicFooter from '@/components/layout/PublicFooter'
+import { StaggerReveal, StaggerItem } from '@/components/ui/StaggerReveal'
 
 export default function GeneralTrackingPage() {
   const router = useRouter()
@@ -71,19 +72,21 @@ export default function GeneralTrackingPage() {
         </div>
 
         {/* Feature pillars */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-3xl w-full text-left">
+        <StaggerReveal className="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-3xl w-full text-left">
           {[
             { icon: Scale, title: 'Intake scale transparency', desc: 'View certified verified weights, item dimensions, and adjusted invoices in real time.' },
             { icon: Clock, title: 'Live hub milestones', desc: 'Checkpoint timestamps from collection to last-mile doorstep delivery.' },
             { icon: CheckCircle2, title: 'Chain of custody', desc: 'Signed audit logs with officer IDs for zero-dispute shipment transparency.' },
           ].map(({ icon: Icon, title, desc }) => (
-            <div key={title} className="border-l-2 border-[var(--fl-orange)] pl-4">
-              <Icon className="w-4 h-4 text-[var(--fl-orange)] mb-2" />
-              <h4 className="font-semibold text-zinc-900 text-sm">{title}</h4>
-              <p className="text-zinc-500 text-xs mt-1 leading-relaxed">{desc}</p>
-            </div>
+            <StaggerItem key={title}>
+              <div className="border-l-2 border-[var(--fl-orange)] pl-4">
+                <Icon className="w-4 h-4 text-[var(--fl-orange)] mb-2" />
+                <h4 className="font-semibold text-zinc-900 text-sm">{title}</h4>
+                <p className="text-zinc-500 text-xs mt-1 leading-relaxed">{desc}</p>
+              </div>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerReveal>
 
       </main>
 

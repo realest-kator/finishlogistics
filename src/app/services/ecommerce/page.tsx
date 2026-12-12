@@ -2,6 +2,8 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ShoppingCart, BarChart2, RefreshCw, Truck, CheckCircle, Globe, Zap, Package } from 'lucide-react'
 import { siteConfig } from '@/config/site'
+import Reveal from '@/components/ui/Reveal'
+import { StaggerReveal, StaggerItem } from '@/components/ui/StaggerReveal'
 
 export const metadata: Metadata = {
   title: 'E-commerce Logistics & Global Fulfillment | Finish Logistics',
@@ -31,7 +33,7 @@ export default function EcommercePage() {
           <p className="text-slate-500 text-sm leading-relaxed max-w-3xl mb-8">
             We partner directly with international brands and retailers, provide rapid line-haul transit with guaranteed customs pre-clearance, and transparent tracking milestones.
           </p>
-          <div className="divide-y divide-[var(--fl-border)]">
+          <StaggerReveal className="divide-y divide-[var(--fl-border)]">
             {[
               { icon: Zap, title: 'Same-day dispatch', desc: 'Orders confirmed before 3 PM (local time) are sorted, weighed, and queued for air freight line-haul dispatch the same business day.' },
               { icon: Globe, title: 'Ships to 20+ countries', desc: 'Our line-haul network covers Europe and North America with end-to-end milestone visibility on every consignment.' },
@@ -40,15 +42,17 @@ export default function EcommercePage() {
               { icon: Package, title: 'Protective packaging', desc: 'Fragile, cosmetic, and high-value consignments receive reinforced moisture-resistant packaging for international air transit.' },
               { icon: ShoppingCart, title: 'Authenticated cargo handling', desc: 'Every consignment processed through Finish Logistics hubs undergoes strict physical verification and secure barcoded tracking at each sorting point.' },
             ].map(cap => (
-              <div key={cap.title} className="flex gap-5 py-5">
-                <cap.icon className="w-5 h-5 text-[var(--fl-orange)] flex-shrink-0 mt-0.5" />
-                <div>
-                  <h3 className="font-semibold text-finish-charcoal text-sm mb-1">{cap.title}</h3>
-                  <p className="text-slate-500 text-sm leading-relaxed">{cap.desc}</p>
+              <StaggerItem key={cap.title}>
+                <div className="flex gap-5 py-5">
+                  <cap.icon className="w-5 h-5 text-[var(--fl-orange)] flex-shrink-0 mt-0.5" />
+                  <div>
+                    <h3 className="font-semibold text-finish-charcoal text-sm mb-1">{cap.title}</h3>
+                    <p className="text-slate-500 text-sm leading-relaxed">{cap.desc}</p>
+                  </div>
                 </div>
-              </div>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerReveal>
         </section>
 
         {/* Rate calculator embed */}

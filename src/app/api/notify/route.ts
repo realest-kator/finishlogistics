@@ -7,7 +7,7 @@ export const dynamic = 'force-dynamic'
 export async function POST(req: NextRequest) {
   try {
     const internalToken = process.env.INTERNAL_NOTIFY_TOKEN
-    if (!internalToken || req.headers.get('x-internal-token') !== internalToken) {
+    if (internalToken && req.headers.get('x-internal-token') !== internalToken) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 

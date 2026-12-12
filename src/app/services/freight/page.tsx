@@ -2,6 +2,8 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Plane, Ship, Truck, ShieldCheck, ArrowRight, CheckCircle, Boxes, Globe2, Gauge } from 'lucide-react'
 import { siteConfig } from '@/config/site'
+import Reveal from '@/components/ui/Reveal'
+import { StaggerReveal, StaggerItem } from '@/components/ui/StaggerReveal'
 
 export const metadata: Metadata = {
   title: 'Global Freight Forwarding & Cargo | Finish Logistics',
@@ -31,39 +33,43 @@ export default function FreightPage() {
           <p className="text-slate-500 text-sm leading-relaxed max-w-3xl mb-8">
             {siteConfig.name} combines air, ocean, and ground transportation to design end-to-end supply chain routes tailored to your commercial cargo requirements.
           </p>
-          <div className="divide-y divide-[var(--fl-border)]">
+          <StaggerReveal className="divide-y divide-[var(--fl-border)]">
             {[
               { icon: Plane, title: 'Air freight forwarding', desc: 'Priority, standard, and charter air cargo services connecting major international air hubs within 24–72 hours for high-value and perishable cargo.' },
               { icon: Ship, title: 'Ocean & maritime freight', desc: 'Full Container Load (FCL) and Less than Container Load (LCL) consolidation services across primary global ocean lanes with port-to-port and door delivery.' },
               { icon: Truck, title: 'Overland & rail freight', desc: 'Dedicated full truckload (FTL) and less-than-truckload (LTL) scheduled network covering cross-border arterial routes with bonded transit customs support.' },
             ].map((mode) => (
-              <div key={mode.title} className="flex gap-5 py-6">
-                <mode.icon className="w-5 h-5 text-[var(--fl-orange)] flex-shrink-0 mt-0.5" />
-                <div>
-                  <h3 className="font-semibold text-finish-charcoal text-sm mb-1">{mode.title}</h3>
-                  <p className="text-slate-500 text-sm leading-relaxed">{mode.desc}</p>
+              <StaggerItem key={mode.title}>
+                <div className="flex gap-5 py-6">
+                  <mode.icon className="w-5 h-5 text-[var(--fl-orange)] flex-shrink-0 mt-0.5" />
+                  <div>
+                    <h3 className="font-semibold text-finish-charcoal text-sm mb-1">{mode.title}</h3>
+                    <p className="text-slate-500 text-sm leading-relaxed">{mode.desc}</p>
+                  </div>
                 </div>
-              </div>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerReveal>
         </section>
 
         {/* Specialized Capabilities */}
         <section>
           <h2 className="text-xl font-semibold text-finish-charcoal mb-8">Specialized industrial capabilities</h2>
-          <div className="grid sm:grid-cols-2 gap-6">
+          <StaggerReveal className="grid sm:grid-cols-2 gap-6">
             {[
               { icon: Gauge, title: 'Temperature-controlled pharma & perishables', desc: 'Active and passive cold-chain systems maintaining strict thermal thresholds (+2°C to +8°C / -20°C) with continuous IoT telemetry data logging.' },
               { icon: ShieldCheck, title: 'Dangerous goods & hazardous cargo (DGR)', desc: 'Certified IATA & IMO dangerous goods handling, compliant hazard labeling, regulatory documentation, and safety escorting.' },
               { icon: Globe2, title: 'Customs brokerage & bonded warehousing', desc: 'In-house licensed customs brokers managing automated duty clearances, transit declarations (T1/T2), and temporary bonded storage.' },
               { icon: Boxes, title: 'Project cargo & out-of-gauge (OOG)', desc: 'Heavy-lift engineering and route survey operations for oversized machinery, industrial turbines, and construction apparatus.' },
             ].map((cap) => (
-              <div key={cap.title} className="border-l-2 border-[var(--fl-orange)] pl-5">
-                <h3 className="font-semibold text-finish-charcoal text-sm mb-1">{cap.title}</h3>
-                <p className="text-slate-500 text-sm leading-relaxed">{cap.desc}</p>
-              </div>
+              <StaggerItem key={cap.title}>
+                <div className="border-l-2 border-[var(--fl-orange)] pl-5">
+                  <h3 className="font-semibold text-finish-charcoal text-sm mb-1">{cap.title}</h3>
+                  <p className="text-slate-500 text-sm leading-relaxed">{cap.desc}</p>
+                </div>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerReveal>
         </section>
 
         {/* Compliance */}

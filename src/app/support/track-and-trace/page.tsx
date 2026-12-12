@@ -22,16 +22,10 @@ export default function TrackAndTraceHelpPage() {
   return (
     <>
       {/* Hero */}
-      <section className="bg-finish-charcoal text-white py-12 border-b-2 border-finish-orange">
+      <section className="bg-finish-charcoal text-white py-16 border-b border-slate-700">
         <div className="max-w-4xl mx-auto px-4 sm:px-6">
-          <div className="flex items-center gap-3 mb-3">
-            <div className="w-10 h-10 bg-finish-orange rounded flex items-center justify-center">
-              <Search className="w-5 h-5 text-white" />
-            </div>
-            <span className="text-finish-orange text-xs font-bold uppercase tracking-widest">Support Center</span>
-          </div>
-          <h1 className="text-3xl sm:text-4xl font-black mb-3">Track &amp; Trace Help</h1>
-          <p className="text-gray-300 text-base max-w-2xl leading-relaxed">
+          <h1 className="text-3xl sm:text-4xl font-bold mb-3">Track &amp; Trace Help</h1>
+          <p className="text-slate-300 text-base max-w-2xl leading-relaxed">
             Real-time package tracking is at the core of {siteConfig.name}. This guide explains how our live checkpoint dispatch system operates and what each milestone status signifies.
           </p>
         </div>

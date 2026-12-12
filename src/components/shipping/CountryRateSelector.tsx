@@ -362,13 +362,13 @@ export default function CountryRateSelector({
             {/* Price Component */}
             <div className="space-y-1">
               <div className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
-                Total Estimated Charge
+                Estimated price
               </div>
               <div className="text-3xl font-bold text-slate-900 font-mono">
-                {calculatedPrice > 0 ? `₦${calculatedPrice.toLocaleString()}` : 'Calculating...'}
+                {calculatedPrice > 0 ? `₦${calculatedPrice.toLocaleString()}+` : 'Calculating...'}
               </div>
               <div className="text-xs text-slate-400 mt-1">
-                *Final billable charge verified at logistics hub
+                *Estimate only. Final price confirmed after physical weight verification at our intake hub.
               </div>
             </div>
 

@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Package, Clock, ShieldCheck, Globe, CheckCircle, ArrowRight, Zap, MapPin, Truck } from 'lucide-react'
+import Reveal from '@/components/ui/Reveal'
+import { StaggerReveal, StaggerItem } from '@/components/ui/StaggerReveal'
 
 export const metadata: Metadata = {
   title: 'Parcel Delivery Services | Finish Logistics',
@@ -30,7 +32,7 @@ export default function ParcelDeliveryPage() {
           <p className="text-slate-500 text-sm leading-relaxed max-w-3xl mb-8">
             Choose the transit speed and handling protocols that fit your timeline and budget. All options include door-to-door courier dispatch, digital signature capture, and automated milestone notifications.
           </p>
-          <div className="divide-y divide-[var(--fl-border)]">
+          <StaggerReveal className="divide-y divide-[var(--fl-border)]">
             {[
               { icon: Zap, title: 'Finish Express Worldwide', desc: 'Time-critical international delivery by the end of the next possible business day across global metropolitan commercial hubs.' },
               { icon: Clock, title: 'Time-definite delivery (9:00 / 12:00)', desc: 'Guaranteed delivery before 9:00 AM or 12:00 PM for urgent commercial contracts, legal documentation, and priority shipments.' },
@@ -39,15 +41,17 @@ export default function ParcelDeliveryPage() {
               { icon: MapPin, title: 'Flexible on-demand delivery', desc: 'Recipients can easily reroute parcels, schedule delivery windows, or select secure pickup locker locations while in transit.' },
               { icon: Truck, title: 'Reverse logistics & returns', desc: 'Pre-printed return labels and scheduled courier pickups for seamless e-commerce customer product returns.' },
             ].map((feature) => (
-              <div key={feature.title} className="flex gap-5 py-5">
-                <feature.icon className="w-5 h-5 text-[var(--fl-orange)] flex-shrink-0 mt-0.5" />
-                <div>
-                  <h3 className="font-semibold text-finish-charcoal text-sm mb-1">{feature.title}</h3>
-                  <p className="text-slate-500 text-sm leading-relaxed">{feature.desc}</p>
+              <StaggerItem key={feature.title}>
+                <div className="flex gap-5 py-5">
+                  <feature.icon className="w-5 h-5 text-[var(--fl-orange)] flex-shrink-0 mt-0.5" />
+                  <div>
+                    <h3 className="font-semibold text-finish-charcoal text-sm mb-1">{feature.title}</h3>
+                    <p className="text-slate-500 text-sm leading-relaxed">{feature.desc}</p>
+                  </div>
                 </div>
-              </div>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerReveal>
         </section>
 
         {/* Packaging guidelines */}

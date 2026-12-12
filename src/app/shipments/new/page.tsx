@@ -816,14 +816,14 @@ export default function NewShipmentPage() {
                               </div>
                             </div>
                             <div className="text-left sm:text-right">
-                              <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Total Estimated Charge</p>
+                              <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Estimated price</p>
                               <p className="text-2xl font-bold text-slate-900 font-mono">
-                                ₦{calcDestinationRate.totalCost.toLocaleString()}
+                                ₦{calcDestinationRate.totalCost.toLocaleString()}+
                               </p>
                             </div>
                           </div>
                           <p className="text-xs text-slate-400">
-                            *Final billable charge verified at logistics hub
+                            *Estimate only. Final price confirmed after physical weight verification.
                           </p>
                         </div>
                       )}
@@ -1225,13 +1225,13 @@ export default function NewShipmentPage() {
                       {/* Price Component */}
                       <div className="space-y-1">
                         <div className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
-                          Total Estimated Charge
+                          Estimated price
                         </div>
                         <div className="text-3xl font-bold text-slate-900 font-mono">
-                          ₦{livePriceBreakdown.totalPrice.toLocaleString()}
+                          ₦{livePriceBreakdown.totalPrice.toLocaleString()}+
                         </div>
                         <div className="text-xs text-slate-400 mt-1">
-                          *Final billable charge verified at logistics hub
+                          *Estimate only. Final price confirmed after physical weight verification at our intake hub.
                         </div>
                       </div>
 

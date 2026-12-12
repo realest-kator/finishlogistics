@@ -6,8 +6,10 @@ import Image from 'next/image'
 import { useRouter } from 'next/navigation'
 import {
   Search, Plane, Ship, Truck,
-  ChevronLeft, ChevronRight
+  ChevronLeft, ChevronRight,
 } from 'lucide-react'
+import Reveal from '@/components/ui/Reveal'
+import { StaggerReveal, StaggerItem } from '@/components/ui/StaggerReveal'
 import { TRANSLATIONS, type Locale } from '@/lib/i18n'
 import { validateTrackingNumber } from '@/lib/utils'
 import PublicFooter from '@/components/layout/PublicFooter'
@@ -235,64 +237,73 @@ export default function HomeClient({ initialCountry, defaultLocale }: HomeClient
         {/* ─── QUICK ACTIONS ─── */}
         <section className="bg-white border-b border-[var(--fl-border)] py-14 md:py-20" aria-labelledby="services-heading">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 id="services-heading" className="text-xl sm:text-2xl font-semibold text-finish-charcoal mb-8">
-              Finish Logistics shipping solutions
-            </h2>
-            <div className="divide-y divide-[var(--fl-border)]">
+            <Reveal>
+              <h2 id="services-heading" className="text-xl sm:text-2xl font-semibold text-finish-charcoal mb-8">
+                Finish Logistics shipping solutions
+              </h2>
+            </Reveal>
+            <StaggerReveal className="divide-y divide-[var(--fl-border)]">
               {[
                 { title: t.shipNow, desc: t.shipNowDesc, href: '/shipments/new' },
                 { title: t.getQuote, desc: t.getQuoteDesc, href: '/#calculator' },
                 { title: t.finishBusiness, desc: t.finishBusinessDesc, href: '/services/freight' },
               ].map((act) => (
-                <Link
-                  key={act.href}
-                  href={act.href}
-                  className="flex items-center justify-between py-5 group hover:text-[var(--fl-orange)] transition-colors"
-                >
-                  <div>
-                    <span className="font-semibold text-finish-charcoal group-hover:text-[var(--fl-orange)] transition-colors">
-                      {act.title}
-                    </span>
-                    <p className="text-finish-gray text-sm mt-0.5">{act.desc}</p>
-                  </div>
-                  <span className="text-finish-gray group-hover:text-[var(--fl-orange)] transition-colors ml-4 flex-shrink-0">→</span>
-                </Link>
+                <StaggerItem key={act.href}>
+                  <Link
+                    href={act.href}
+                    className="flex items-center justify-between py-5 group hover:text-[var(--fl-orange)] transition-colors"
+                  >
+                    <div>
+                      <span className="font-semibold text-finish-charcoal group-hover:text-[var(--fl-orange)] transition-colors">
+                        {act.title}
+                      </span>
+                      <p className="text-finish-gray text-sm mt-0.5">{act.desc}</p>
+                    </div>
+                    <span className="text-finish-gray group-hover:text-[var(--fl-orange)] transition-colors ml-4 flex-shrink-0">→</span>
+                  </Link>
+                </StaggerItem>
               ))}
-            </div>
+            </StaggerReveal>
           </div>
         </section>
 
         {/* ─── RATE CALCULATOR ─── */}
         <section className="bg-white border-b border-[var(--fl-border)] py-14 md:py-20" id="calculator">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <CountryRateSelector />
+            <Reveal delay={0.1}>
+              <CountryRateSelector />
+            </Reveal>
           </div>
         </section>
 
         {/* ─── WHY FINISH LOGISTICS ─── */}
         <section className="bg-white py-14 md:py-20" aria-labelledby="why-finish-heading">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 id="why-finish-heading" className="text-2xl sm:text-3xl font-semibold text-finish-charcoal mb-4">
-              {t.whyFinish}
-            </h2>
-            <p className="text-finish-gray text-sm sm:text-base max-w-2xl mb-10">
-              We handle international air freight shipments from Nigeria to 20+ countries across Europe and North America.
-            </p>
+            <Reveal>
+              <h2 id="why-finish-heading" className="text-2xl sm:text-3xl font-semibold text-finish-charcoal mb-4">
+                {t.whyFinish}
+              </h2>
+              <p className="text-finish-gray text-sm sm:text-base max-w-2xl mb-10">
+                We handle international air freight shipments from Nigeria to 20+ countries across Europe and North America.
+              </p>
+            </Reveal>
 
             {/* Service pillars */}
-            <div className="grid sm:grid-cols-3 gap-8">
+            <StaggerReveal className="grid sm:grid-cols-3 gap-8">
               {[
                 { title: t.airFreight, desc: t.airFreightDesc, icon: Plane },
                 { title: t.oceanFreight, desc: t.oceanFreightDesc, icon: Ship },
                 { title: t.roadLogistics, desc: t.roadLogisticsDesc, icon: Truck },
               ].map((pillar, i) => (
-                <div key={i} className="border-l-2 border-[var(--fl-orange)] pl-4">
-                  <pillar.icon className="w-5 h-5 text-[var(--fl-orange)] mb-2" />
-                  <h3 className="font-semibold text-finish-charcoal text-sm mb-1">{pillar.title}</h3>
-                  <p className="text-finish-gray text-xs leading-relaxed">{pillar.desc}</p>
-                </div>
+                <StaggerItem key={i}>
+                  <div className="border-l-2 border-[var(--fl-orange)] pl-4">
+                    <pillar.icon className="w-5 h-5 text-[var(--fl-orange)] mb-2" />
+                    <h3 className="font-semibold text-finish-charcoal text-sm mb-1">{pillar.title}</h3>
+                    <p className="text-finish-gray text-xs leading-relaxed">{pillar.desc}</p>
+                  </div>
+                </StaggerItem>
               ))}
-            </div>
+            </StaggerReveal>
           </div>
         </section>
       </main>
