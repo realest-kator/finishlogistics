@@ -64,7 +64,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
     heroSubtitle: 'Track your shipments with pinpoint accuracy across 220+ countries. From Tokyo to London, Sydney to Seoul, we deliver on time, every time.',
     trackLabel: 'Enter your tracking number(s)',
     trackBtn: 'Track',
-    trackPlaceholder: 'Tracking Number',
+    trackPlaceholder: 'FL-XXXX-XXXXXXXX',
     invalidFormat: 'Invalid tracking number format',
     enterTrackingNumber: 'Please enter a tracking number to continue.',
     shipNow: 'Ship Now',

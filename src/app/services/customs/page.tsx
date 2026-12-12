@@ -13,7 +13,7 @@ export default function CustomsPage() {
       {/* Hero */}
       <section className="bg-finish-charcoal text-white py-16 border-b border-slate-700">
         <div className="max-w-5xl mx-auto px-4 sm:px-6">
-          <h1 className="text-3xl sm:text-4xl font-bold mb-4 max-w-3xl leading-tight">
+          <h1 className="text-3xl sm:text-4xl font-bold text-white mb-4 max-w-3xl leading-tight">
             Seamless International Customs &amp; Regulatory Clearance
           </h1>
           <p className="text-slate-300 text-base max-w-2xl leading-relaxed">

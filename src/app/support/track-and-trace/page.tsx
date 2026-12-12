@@ -24,7 +24,7 @@ export default function TrackAndTraceHelpPage() {
       {/* Hero */}
       <section className="bg-finish-charcoal text-white py-16 border-b border-slate-700">
         <div className="max-w-4xl mx-auto px-4 sm:px-6">
-          <h1 className="text-3xl sm:text-4xl font-bold mb-3">Track &amp; Trace Help</h1>
+          <h1 className="text-3xl sm:text-4xl font-bold text-white mb-3">Track &amp; Trace Help</h1>
           <p className="text-slate-300 text-base max-w-2xl leading-relaxed">
             Real-time package tracking is at the core of {siteConfig.name}. This guide explains how our live checkpoint dispatch system operates and what each milestone status signifies.
           </p>
@@ -38,7 +38,7 @@ export default function TrackAndTraceHelpPage() {
           <h2 className="text-xl font-black text-finish-charcoal mb-6 border-b-2 border-finish-orange pb-2">How to Track Your Shipment</h2>
           <div className="grid sm:grid-cols-3 gap-5">
             {[
-              { step: '01', title: 'Locate Your Tracking Number', body: 'Your tracking number is generated at booking time and sent to your email. It begins with FNS or your custom waybill format.' },
+              { step: '01', title: 'Locate your tracking number', body: 'Your tracking number is generated at booking time and sent to your email. It follows the format FL-YYYY-XXXXXXXX (e.g. FL-2025-88491024).' },
               { step: '02', title: 'Enter on Tracking Portal', body: 'Navigate to the tracking search input on our homepage or tracking portal and submit your identifier.' },
               { step: '03', title: 'Inspect Checkpoint Milestones', body: 'Review line-haul movements, airport scans, verified weights, and estimated delivery dates in real time.' },
             ].map(item => (

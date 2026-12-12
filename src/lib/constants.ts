@@ -175,8 +175,8 @@ export const ADMIN_CREDENTIALS = {
   password: process.env.ADMIN_PASSWORD || '',
 }
 
-export const TRACKING_NUMBER_PREFIX = 'CST'
-export const TRACKING_NUMBER_FORMAT = /^CST-\d{4}-\d{6}$/
+export const TRACKING_NUMBER_PREFIX = 'FL'
+export const TRACKING_NUMBER_FORMAT = /^FL-\d{4}-\d{8}$/
 
 export const PAGE_SIZE = 10
 export const DEMO_CONSIGNMENTS_COUNT = 5

@@ -91,7 +91,7 @@ const daysFromNow = (d: number) => new Date(Date.now() + d * 86400000).toISOStri
 
 /**
  * Generates official Finish Logistics tracking numbers (AWB)
- * Format: FIN-YYYY-XXXXXXXX (e.g., FIN-2026-88491024)
+ * Format: FL-YYYY-XXXXXXXX (e.g., FL-2026-88491024)
  * Collision Check: Verifies against stored records before assignment.
  */
 export function generateTrackingNumber(): string {
@@ -99,14 +99,14 @@ export function generateTrackingNumber(): string {
   let attempts = 0
   while (attempts < 50) {
     const randomNum = Math.floor(10000000 + Math.random() * 90000000)
-    const candidate = `FIN-${currentYear}-${randomNum}`
+    const candidate = `FL-${currentYear}-${randomNum}`
     if (!inMemoryConsignments.has(candidate)) {
       return candidate
     }
     attempts++
   }
   const entropy = Math.floor(Math.random() * 1000).toString().padStart(3, '0')
-  return `FIN-${currentYear}-${Date.now().toString().slice(-5)}${entropy}`
+  return `FL-${currentYear}-${Date.now().toString().slice(-5)}${entropy}`
 }
 
 /**

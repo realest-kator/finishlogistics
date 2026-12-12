@@ -20,8 +20,8 @@ export function formatDate(dateString: string, formatStr: string = DATE_FORMATS.
 
 export function generateTrackingNumber(): string {
   const year = new Date().getFullYear()
-  const random = Math.floor(Math.random() * 1000000).toString().padStart(6, '0')
-  return `CST-${year}-${random}`
+  const random = Math.floor(10000000 + Math.random() * 90000000).toString()
+  return `FL-${year}-${random}`
 }
 
 export function generateId(): string {
@@ -73,6 +73,9 @@ export function getPreviousStatus(currentStatus: Consignment['status']): Consign
 export function validateTrackingNumber(trackingNumber: string): boolean {
   if (!trackingNumber || trackingNumber.trim().length < 5) return false
   const clean = trackingNumber.trim().toUpperCase()
+  // Primary format: FL-YYYY-XXXXXXXX (e.g. FL-2025-88491024)
+  if (/^FL-\d{4}-\d{8}$/.test(clean)) return true
+  // Legacy formats still accepted for existing shipments
   return /^[A-Z0-9-]{5,35}$/.test(clean)
 }
 

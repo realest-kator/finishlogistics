@@ -8,7 +8,7 @@ export default function ClaimsContent() {
       {/* Hero */}
       <section className="bg-finish-charcoal text-white py-16 border-b border-slate-700">
         <div className="max-w-4xl mx-auto px-4 sm:px-6">
-          <h1 className="text-3xl sm:text-4xl font-bold mb-3">File a Claims Request</h1>
+          <h1 className="text-3xl sm:text-4xl font-bold text-white mb-3">File a Claims Request</h1>
           <p className="text-slate-300 text-base max-w-2xl leading-relaxed">
             If your shipment arrived damaged, is missing contents, or has been lost in transit, complete the form below and our claims team will investigate within 10–14 business days.
           </p>
@@ -101,7 +101,7 @@ export default function ClaimsContent() {
                       </label>
                       <input
                         type="text"
-                        placeholder="e.g. FIN-2025-00123456"
+                        placeholder="FL-XXXX-XXXXXXXX"
                         className="w-full border border-zinc-300 rounded px-3 py-2.5 text-sm font-mono focus:outline-none focus:border-[var(--fl-orange)] focus:ring-2 focus:ring-[var(--fl-orange)]/20 uppercase"
                       />
                     </div>

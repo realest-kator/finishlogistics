@@ -50,7 +50,7 @@ export default function GeneralTrackingPage() {
                   id="track-input"
                   type="text"
                   required
-                  placeholder="e.g. FIN-2025-0082391"
+                  placeholder="FL-XXXX-XXXXXXXX"
                   value={trackingInput}
                   onChange={(e) => {
                     setTrackingInput(e.target.value)

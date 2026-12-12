@@ -9,7 +9,7 @@ export const FAQS = [
     category: 'Tracking & Delivery',
     items: [
       { q: 'How do I track my Finish Logistics shipment?', a: 'Enter your tracking number in the search bar on our homepage or tracking page. Your tracking number is included in your booking confirmation email and airway bill. You can view full milestone logs, location scans, and estimated delivery dates.' },
-      { q: 'What does my tracking number look like?', a: 'Finish Logistics tracking numbers follow the format FIN-YYYY-XXXXXXXX (e.g. FIN-2025-00123456). It appears in your booking confirmation email immediately after submitting a shipment.' },
+      { q: 'What does my tracking number look like?', a: 'Finish Logistics tracking numbers follow the format FL-YYYY-XXXXXXXX — for example FL-2025-88491024. It is generated at booking time and sent in your confirmation email.' },
       { q: 'My shipment status has not updated in 2 days. What should I do?', a: 'During long-haul international flights or customs sorting, scans occur when cargo touches the destination gateway. If no scan appears for more than 4 business days, please contact our support desk.' },
       { q: 'What happens if I am unavailable for delivery?', a: 'Our regional delivery couriers attempt delivery and notify recipients. You can request a delivery reschedule or arrange pickup at a local service center.' },
       { q: 'Can I update my delivery address in transit?', a: 'Address corrections can be submitted through our customer support team prior to final courier dispatch.' },

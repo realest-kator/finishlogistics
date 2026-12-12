@@ -84,11 +84,13 @@ export async function GET(
       return NextResponse.json({ error: 'Missing tracking ID' }, { status: 400 })
     }
 
-    // Format validation (Pass 4 & 6): Reject malformed queries upfront
-    const isValidFormat = /^(FIN|CST|FL)-[0-9]{4}-[0-9A-Z]{6,12}$/i.test(trackingNumber) || /^[A-Z0-9-]{5,35}$/i.test(trackingNumber)
+    // Format validation — accept FL-YYYY-XXXXXXXX (new) and legacy FIN/CST formats
+    const isValidFormat = /^FL-[0-9]{4}-[0-9]{8}$/i.test(trackingNumber) ||
+      /^(FIN|CST)-[0-9]{4}-[0-9A-Z]{6,12}$/i.test(trackingNumber) ||
+      /^[A-Z0-9-]{5,35}$/i.test(trackingNumber)
     if (!isValidFormat) {
       return NextResponse.json({
-        error: 'Invalid tracking number format. Official format: FIN-YYYY-XXXXXXXX',
+        error: 'Invalid tracking number format. Official format: FL-YYYY-XXXXXXXX',
         code: 'INVALID_FORMAT',
       }, { status: 400 })
     }
